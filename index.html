@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discrete Mathematics · Çalışma Rehberi (MTH2130)</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --bg:#eef1f6; --card:#ffffff; --ink:#1d2731; --muted:#5d6b7a;
+  --primary:#0e3a53; --primary2:#16557c; --primary3:#1d6fa0;
+  --accent:#e07b1a; --accent-soft:#fff3e3; --accent-line:#f4c98a;
+  --ok:#1a9e57; --ok-soft:#e7f7ee; --bad:#d8453c; --bad-soft:#fdecea;
+  --line:#e1e8f0; --soft:#f4f7fb; --chip:#e8eef5;
+  --shadow:0 6px 24px rgba(16,42,64,.08); --shadow2:0 2px 8px rgba(16,42,64,.06);
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0c1118; --card:#141c26; --ink:#e7edf3; --muted:#9fb0c0;
+  --primary:#4aa3d6; --primary2:#5bb0e0; --primary3:#7cc4ec;
+  --accent:#f0962f; --accent-soft:#2a2113; --accent-line:#6b4f23;
+  --ok:#2bbd6e; --ok-soft:#10261b; --bad:#ef6a60; --bad-soft:#2a1614;
+  --line:#243140; --soft:#0f1620; --chip:#1c2733;
+  --shadow:0 6px 24px rgba(0,0,0,.4); --shadow2:0 2px 10px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.progress-top{position:fixed;top:0;left:0;height:4px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--primary3),var(--accent));transition:width .1s}
+/* Header */
+header.top{position:sticky;top:0;z-index:100;background:rgba(14,58,83,.97);
+  backdrop-filter:blur(6px);color:#fff;border-bottom:3px solid var(--accent)}
+html[data-theme="dark"] header.top{background:rgba(10,16,23,.97)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:800;letter-spacing:.3px;font-size:1.02rem;display:flex;align-items:center;gap:9px}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(224,123,26,.25)}
+.top-spacer{flex:1}
+.score-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.score-pill b{color:#ffd9ab}
+.tbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;
+  width:38px;height:34px;border-radius:10px;cursor:pointer;font-size:1rem;display:grid;place-items:center}
+.tbtn:hover{background:rgba(255,255,255,.22)}
+/* Nav chips */
+.navwrap{position:sticky;top:53px;z-index:90;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:9px 14px;display:flex;gap:7px;overflow-x:auto}
+.nav-in::-webkit-scrollbar{height:6px}.nav-in::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.chip{flex:none;font-size:.78rem;font-weight:600;color:var(--muted);background:var(--chip);
+  border:1px solid transparent;padding:6px 12px;border-radius:999px;cursor:pointer;text-decoration:none;transition:.15s}
+.chip:hover{color:var(--primary);border-color:var(--primary3)}
+/* Layout */
+main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
+.hero{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:var(--radius);
+  padding:30px 30px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"∀ ∃ ⇒ ≡ ∧ ∨ ¬ ∑ ∈ ⊆";position:absolute;right:-6px;top:-8px;font-size:2.1rem;opacity:.10;font-weight:700;transform:rotate(8deg)}
+.hero h1{margin:0 0 6px;font-size:1.7rem;letter-spacing:.2px}
+.hero .sub{opacity:.92;font-size:1rem;max-width:760px}
+.hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:999px;font-size:.78rem}
+.howto{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);
+  border-radius:14px;padding:16px 20px;margin:18px 0 6px;box-shadow:var(--shadow2)}
+.howto h3{margin:0 0 8px;font-size:1.02rem;color:var(--accent)}
+.howto ul{margin:6px 0 0;padding-left:20px}.howto li{margin:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:.83rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:13px;height:13px;border-radius:4px;display:inline-block}
+/* Topic */
+section.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  margin:18px 0;box-shadow:var(--shadow2);overflow:hidden;scroll-margin-top:108px}
+.thead{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;
+  background:linear-gradient(100deg,var(--soft),var(--card))}
+.thead:hover{background:var(--soft)}
+.wk{flex:none;background:var(--primary);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.4px;
+  padding:6px 10px;border-radius:9px;text-align:center;min-width:74px}
+.thead h2{margin:0;font-size:1.16rem;flex:1;color:var(--ink)}
+.thead .ch{font-size:.76rem;color:var(--muted);font-weight:600}
+.chev{flex:none;color:var(--primary3);font-size:1.15rem;transition:transform .25s}
+section.topic.open .chev{transform:rotate(90deg)}
+.tbody{display:none;padding:6px 22px 24px;border-top:1px solid var(--line)}
+section.topic.open .tbody{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+h3.blk{font-size:1.04rem;color:var(--primary);margin:20px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:8px}
+h4.sub{font-size:.97rem;color:var(--primary2);margin:16px 0 6px}
+p{margin:9px 0}
+.lead{color:var(--ink)}
+ul.clean{margin:8px 0;padding-left:22px}ul.clean li{margin:5px 0}
+.term{color:var(--primary3);font-weight:700}
+.en{color:var(--muted);font-style:italic;font-size:.92em}
+/* boxes */
+.defbox{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--primary3);
+  border-radius:12px;padding:13px 17px;margin:13px 0}
+.defbox .lbl{font-size:.73rem;font-weight:700;letter-spacing:.5px;color:var(--primary3);text-transform:uppercase}
+.hoca{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:12px;padding:13px 17px;margin:15px 0;position:relative}
+.hoca .lbl{font-weight:800;color:var(--accent);font-size:.92rem;display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.hoca p{margin:5px 0}
+.exam{background:linear-gradient(90deg,var(--bad-soft),transparent);border-left:4px solid var(--bad);
+  padding:9px 14px;border-radius:9px;margin:11px 0;font-size:.92rem}
+.exam b{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}}
+/* worked example */
+.ornek{border:1px solid var(--line);border-radius:13px;margin:14px 0;overflow:hidden}
+.ornek .oh{background:var(--soft);padding:11px 16px;font-weight:700;color:var(--primary);font-size:.95rem;display:flex;align-items:center;gap:9px}
+.ornek .oh .pin{background:var(--primary3);color:#fff;font-size:.68rem;padding:3px 8px;border-radius:7px;font-weight:700}
+.ornek .ob{padding:13px 16px}
+.reveal-btn{background:var(--primary);color:#fff;border:none;padding:9px 16px;border-radius:10px;
+  cursor:pointer;font-weight:600;font-size:.88rem;margin-top:6px;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.reveal-btn:hover{background:var(--primary2)}
+.reveal-btn.amber{background:var(--accent)}.reveal-btn.amber:hover{filter:brightness(1.06)}
+.hidden-sol{display:none;margin-top:12px;padding:13px 16px;background:var(--ok-soft);
+  border:1px solid #bfe6cf;border-radius:11px;animation:fade .3s}
+html[data-theme="dark"] .hidden-sol{border-color:#1e4633}
+.hidden-sol.show{display:block}
+.hidden-sol .sl{font-weight:700;color:var(--ok);font-size:.84rem;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.step{margin:7px 0;padding-left:14px;border-left:2px solid #bfe6cf}
+/* MCQ */
+.quizhead{display:flex;align-items:center;gap:10px;margin:22px 0 4px}
+.quizhead .ic{width:30px;height:30px;border-radius:9px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.quizhead h3{margin:0;border:none;color:var(--ink);font-size:1.06rem;padding:0}
+.mcq{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin:13px 0;background:var(--card)}
+.mcq .q{font-weight:600;margin-bottom:11px;display:flex;gap:9px}
+.mcq .q .n{flex:none;background:var(--chip);color:var(--primary);font-weight:800;border-radius:8px;
+  min-width:30px;height:26px;display:grid;place-items:center;font-size:.82rem;padding:0 6px}
+.mcq .q .dif{margin-left:auto;flex:none;font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.dif.k{background:var(--ok-soft);color:var(--ok)}.dif.o{background:var(--accent-soft);color:var(--accent)}.dif.z{background:var(--bad-soft);color:var(--bad)}
+.opt{display:flex;align-items:center;gap:11px;padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;
+  margin:7px 0;cursor:pointer;transition:.13s;background:var(--card)}
+.opt:hover{border-color:var(--primary3);background:var(--soft)}
+.opt .k{flex:none;width:25px;height:25px;border-radius:7px;background:var(--chip);color:var(--primary);
+  font-weight:800;display:grid;place-items:center;font-size:.82rem}
+.opt .tx{flex:1}
+.mcq.answered .opt{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt .mk{margin-left:auto;font-weight:800;opacity:0;font-size:1.05rem}
+.opt.correct .mk{opacity:1;color:var(--ok)}.opt.wrong .mk{opacity:1;color:var(--bad)}
+.expl{display:none;margin-top:11px;padding:12px 15px;border-radius:11px;background:var(--soft);
+  border:1px solid var(--line);border-left:4px solid var(--primary3);font-size:.93rem}
+.mcq.answered .expl{display:block;animation:fade .3s}
+.expl .el{font-weight:700;color:var(--primary);font-size:.8rem;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+/* open ended */
+.oq{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 17px;margin:13px 0;background:var(--card)}
+.oq .q{font-weight:600;margin-bottom:6px;display:flex;gap:9px}
+.oq .q .n{flex:none;background:var(--accent-soft);color:var(--accent);font-weight:800;border-radius:8px;min-width:30px;height:26px;display:grid;place-items:center;font-size:.82rem;padding:0 6px}
+.tip{font-size:.85rem;color:var(--muted);font-style:italic;margin:4px 0 0}
+/* mini table */
+table.t{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+table.t th{background:var(--soft);color:var(--primary);font-weight:700}
+table.t tr:nth-child(even) td{background:var(--soft)}
+code.k{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:.9em;color:var(--primary2)}
+/* finish */
+.finale{background:linear-gradient(135deg,var(--primary2),var(--primary));color:#fff;border-radius:var(--radius);padding:26px;margin-top:26px;text-align:center}
+.finale h2{margin:0 0 8px}
+.finale .big{font-size:2.3rem;font-weight:800;color:#ffd9ab}
+.foot{text-align:center;color:var(--muted);font-size:.82rem;margin-top:26px;line-height:1.5}
+.kbd{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.82rem;font-weight:600}
+.scrolltop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--primary);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:80}
+.scrolltop.show{opacity:1;pointer-events:auto}
+.divider{height:1px;background:var(--line);margin:22px 0}
+/* ELI5 - salağa anlatım */
+.eli5-intro{background:linear-gradient(120deg,#0f5a45,#0e3a53);color:#fff;border-radius:14px;padding:15px 20px;margin:6px 0 14px}
+.eli5-intro p{margin:4px 0;opacity:.96}
+.eli5{display:flex;flex-direction:column;gap:13px}
+.eli5-item{display:flex;gap:14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:.15s}
+.eli5-item:hover{transform:translateX(4px);border-color:var(--primary3);box-shadow:var(--shadow2)}
+.e-emoji{flex:none;font-size:1.75rem;line-height:1;width:50px;height:50px;display:grid;place-items:center;background:var(--card);border-radius:13px;box-shadow:var(--shadow2)}
+.e-body{flex:1;min-width:0}
+.e-title{font-weight:800;color:var(--primary);margin-bottom:2px;font-size:1.04rem}
+.e-body p{margin:5px 0}
+.e-body .ex{color:var(--muted);font-style:italic}
+.e-yani{margin-top:8px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:9px;padding:7px 13px;font-size:.93rem}
+.e-yani b{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="progress-top" id="ptop"></div>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="dot"></span>Discrete Mathematics · MTH2130</div>
+    <div class="top-spacer"></div>
+    <div class="score-pill" id="scorepill">Skor <b id="sc-ok">0</b>/<span id="sc-tot">0</span></div>
+    <button class="tbtn" id="themebtn" title="Tema değiştir" onclick="toggleTheme()">🌙</button>
+  </div>
+</header>
+<div class="navwrap"><div class="nav-in" id="navchips"></div></div>
+
+<main>
+  <div class="hero">
+    <h1>Discrete Mathematics — Sınav Çalışma Rehberi</h1>
+    <div class="sub">Merhaba! 30 yıldır bu dersi anlatan hocan gibi düşün beni. Bütün haftaları (Mantık'tan Graf Teorisi'ne) tek tek, <b>nokta atışı</b> özetledim; slaytlardaki örnekleri çözdüm; sınavda karşına çıkabilecek hem <b>çoktan seçmeli</b> hem <b>açık uçlu</b> soruları hazırladım. Sıkılmadan çöz, tıkla, gör.</div>
+    <div class="meta">
+      <span class="tag">📘 Kaynaklar: Epp & Rosen</span>
+      <span class="tag">👩‍🏫 Dr. Aysun Soysal</span>
+      <span class="tag">⚖️ Vize %40 · Final %60</span>
+      <span class="tag">🎯 10 Konu · 70+ Soru</span>
+    </div>
+  </div>
+
+  <div class="howto">
+    <h3>📌 Bu rehber nasıl kullanılır?</h3>
+    <ul class="clean">
+      <li>Her <b>başlığa tıkla</b> → o haftanın özeti, çözümlü örnekleri ve soruları açılır.</li>
+      <li><b>Çoktan seçmeli</b> sorularda bir şıkka tıkla → anında doğru/yanlış + <b>neden</b> açıklaması çıkar. Üstteki skor sayacı işler.</li>
+      <li><b>Açık uçlu</b> ve <b>çözümlü örneklerde</b> önce kendin çöz, sonra <span class="kbd">Çözümü Göster</span> ile kontrol et.</li>
+      <li>Zorluk etiketleri: kolaydan zora doğru karışık. Sağ üstten 🌙 ile <b>gece modu</b>.</li>
+    </ul>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--ok)"></span>Kolay</span>
+      <span><span class="sw" style="background:var(--accent)"></span>Orta</span>
+      <span><span class="sw" style="background:var(--bad)"></span>Zor / Çeldiricili</span>
+      <span><span class="sw" style="background:var(--primary3)"></span>Tanım kutusu</span>
+    </div>
+  </div>
+
+  <!-- ============ SALAĞA ANLATIM ============ -->
+  <section class="topic open" id="t0" data-nav="🍵 En Basit Hali">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk" style="background:#0f5a45">BONUS</span>
+      <h2>Her Şeyin En Basit Hali <span class="en">— sıfır jargon, kafe muhabbeti</span></h2>
+      <span class="ch">başlamadan oku</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <div class="eli5-intro">
+        <p>👋 Tamam, hiç korkutmadan anlatıyorum. Sembolleri bir kenara bırak. Bütün ders aslında <b>“nesneler ve aralarındaki ilişkiler”</b> üzerine. Aşağıyı bir kez okuyunca yukarıdaki resmi semboller çok daha kolay oturacak. Hadi bakalım.</p>
+      </div>
+      <div class="eli5">
+
+        <div class="eli5-item">
+          <div class="e-emoji">🔗</div>
+          <div class="e-body">
+            <div class="e-title">Mantık = “ve / veya / ise” kelimelerinin matematik hâli</div>
+            <p><b>VE (∧):</b> ikisi de olacak. <span class="ex">“Hem param VAR hem dükkân AÇIK” → biri bile eksikse alışveriş yok.</span></p>
+            <p><b>VEYA (∨):</b> en az biri yeter, ikisi de olsa olur. <span class="ex">“Çay ya da kahve içerim” → ikisini de içsen yalan söylememiş olursun.</span></p>
+            <p><b>İSE (→):</b> bir <u>söz verme</u> gibi. <span class="ex">“Sınavı geçersen sana telefon alırım.” Ne zaman yalancı çıkarsın? SADECE geçtin ama telefon almadıysan. Geçemediysen söz bozulmuş sayılmaz — telefon alsan da almasan da.</span></p>
+            <div class="e-yani"><b>Yani:</b> p→q sadece “p doğru ama q yanlış” olunca patlar. Gerisi hep “söz tutuldu”.</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🔄</div>
+          <div class="e-body">
+            <div class="e-title">Contrapositive = aynı cümleyi tersten söylemek</div>
+            <p>“Yağmur yağıyorsa yerler ıslaktır” ile “Yerler kuruysa yağmur yağmıyordur” <b>tamamen aynı şeyi</b> söyler. Biri doğruysa öbürü de doğru.</p>
+            <p class="ex">Ama “Yerler ıslaksa yağmur yağıyordur” (converse) farklı şey — belki biri hortumu açık unuttu. Bu tuzağa düşme!</p>
+            <div class="e-yani"><b>Yani:</b> p→q ile ¬q→¬p ikizdir. converse/inverse ise sahte ikiz, kanma.</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🌍</div>
+          <div class="e-body">
+            <div class="e-title">∀ ve ∃ = “hepsi” ve “en az biri”</div>
+            <p><b>∀ (her):</b> <span class="ex">“Sınıftaki HERKES geçti.”</span> Tek kişi kalsa bu cümle çöker.</p>
+            <p><b>∃ (vardır):</b> <span class="ex">“Sınıftan EN AZ BİRİ geçti.”</span> Bir kişi yeter.</p>
+            <p><b>Sıra çok önemli:</b> “Her kilidin bir anahtarı vardır” ≠ “Bir anahtar tüm kilitleri açar”. İkincisi <b>maymuncuk</b> — çok daha iddialı ve genelde yalan.</p>
+            <div class="e-yani"><b>Yani:</b> Değilini alırken “her” ↔ “en az biri” yer değiştirir. “Herkes geçti”nin tersi “biri kaldı”dır, “hiçkimse geçmedi” değil!</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">⏰</div>
+          <div class="e-body">
+            <div class="e-title">Mod (kalan) = saat mantığı</div>
+            <p>Saat 11'e 3 saat eklersen 14 olmaz, başa sarıp <b>2</b> olur. İşte “mod 12” bu. Bilgisayar her şeyi böyle sayar.</p>
+            <p><b>Asal sayı:</b> sadece 1'e ve kendine bölünen, “kırılmaz taş” (2,3,5,7...). <b>Aralarında asal:</b> ortak böleni 1 olan iki sayı — kankalar ama akraba değiller (8 ile 15 gibi).</p>
+            <div class="e-yani"><b>Yani:</b> mod = “başa sar”, asal = “daha küçük parçaya bölünmez”.</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🕵️</div>
+          <div class="e-body">
+            <div class="e-title">İspat = “neden doğru” olduğunu ikna edici göstermek</div>
+            <p><b>Doğrudan:</b> baştan başla, adım adım sonuca yürü.</p>
+            <p><b>Çelişki:</b> <span class="ex">“Tersi doğru olsaydı saçmalık çıkardı, demek ki doğru.” Dedektif gibi: ‘Katil o olamaz, çünkü o saatte o şehirde değildi.’</span></p>
+            <p><b>Güvercin yuvası:</b> <span class="ex">13 kişi varsa kesinlikle ikisi aynı ay doğmuştur (12 ay var ama 13 kişi). 13 güvercini 12 kutuya koy — biri ikiz olmak zorunda.</span></p>
+            <div class="e-yani"><b>Yani:</b> ispat = laf değil, “kaçış yok” gösterimi. Her yöntem aynı hedefe farklı kapıdan girer.</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🁢</div>
+          <div class="e-body">
+            <div class="e-title">Tümevarım = DOMİNO taşları</div>
+            <p>İki şeyi göster, gerisi gelir: <b>(1)</b> ilk taş düşüyor, <b>(2)</b> her taş bir sonrakini deviriyor. Bitti — hepsi düşer. Tek tek 1 milyon taşı itmene gerek yok.</p>
+            <div class="e-yani"><b>Yani:</b> “n için doğruysa n+1 için de doğru”yu kanıtla + ilk adımı göster = sonsuza kadar doğru.</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🎒</div>
+          <div class="e-body">
+            <div class="e-title">Kümeler & sayma = torba ve kombinasyon</div>
+            <p><b>Power set (alt kümeler) = 2ⁿ:</b> her eşya ya çantada ya değil. <span class="ex">3 pizza malzemen varsa 2³ = 8 farklı pizza yaparsın (sade dahil). 5 malzeme → 32 pizza.</span></p>
+            <p><b>Kartezyen çarpım = kombinleme:</b> <span class="ex">3 tişört × 2 pantolon = 6 farklı kombin. Hepsini tek tek eşleştir.</span></p>
+            <p><b>“En az bir” numarası:</b> hepsini say, istemediğini çıkar. <span class="ex">Toplam 64, hiç içermeyen 16 → en az bir içeren = 64−16 = 48.</span></p>
+            <div class="e-yani"><b>Yani:</b> “var/yok” seçimi → 2ⁿ. “şu × bu” → çarp. “en az bir” → tersini çıkar.</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🤝</div>
+          <div class="e-body">
+            <div class="e-title">Bağıntılar = “kim kiminle ilişkili” kuralları</div>
+            <p><b>Reflexive:</b> herkes kendiyle ilişkili <span class="ex">(herkes kendi fotoğrafını beğenir 😄).</span></p>
+            <p><b>Symmetric:</b> çift yönlü <span class="ex">(Facebook arkadaşlığı — ben ekleyince sen de eklenmiş olursun).</span></p>
+            <p><b>Antisymmetric:</b> farklılar tek yönlü <span class="ex">(yaş: sen benden büyüksen, ben senden büyük olamam).</span></p>
+            <p><b>Transitive:</b> zincir <span class="ex">(A, B'den uzun; B, C'den uzun → A, C'den uzun).</span></p>
+            <p><b>Denklik:</b> “aynı gruba koy” <span class="ex">(aynı burçtan olanlar). Total/partial sıralama:</span> total'de herkes kıyaslanır, partial'da bazıları kıyaslanamaz (\(\{1\}\) ile \(\{2\}\) gibi — hangisi “daha büyük” belli değil).</p>
+            <div class="e-yani"><b>Yani:</b> bağıntı = bir ilişki tablosu; özellikler de o ilişkinin “huyları”.</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🕸️</div>
+          <div class="e-body">
+            <div class="e-title">Graflar = noktalar + çizgiler (metro haritası / sosyal ağ)</div>
+            <p><b>Düğüm</b> = duraklar/insanlar, <b>kenar</b> = aralarındaki yollar/arkadaşlıklar.</p>
+            <p><b>Derece</b> = kaç çizgi değiyor = “kaç arkadaşın var”. <b>Handshaking:</b> her el sıkışmada 2 el var → tüm derecelerin toplamı = 2 × çizgi sayısı. Hep çift çıkar.</p>
+            <p><b>Gezinti türleri:</b> <span class="ex">Walk = nasıl gezersen gez. Trail = aynı yoldan iki kez geçme. Path = aynı durağa iki kez uğrama. Cycle = tur at, başladığın yere dön.</span></p>
+            <div class="e-yani"><b>Yani:</b> Path en titizi (durak tekrarı yok), walk en rahatı (her şey serbest).</div>
+          </div>
+        </div>
+
+        <div class="eli5-item">
+          <div class="e-emoji">🌉</div>
+          <div class="e-body">
+            <div class="e-title">Bağlantı = “bu ağ ne kadar sağlam?”</div>
+            <p><b>Cut vertex (kesim düğümü):</b> <span class="ex">“O kişi gruptan çıkarsa muhabbet dağılır.” Olmazsa olmaz adam.</span></p>
+            <p><b>Bridge (köprü):</b> <span class="ex">“O yol kapanırsa mahalle ikiye bölünür.” Tek köprü.</span></p>
+            <p><b>Strongly connected:</b> <span class="ex">herkes herkese gidebilir VE geri gelebilir (çift yönlü tüm yollar). Tek yön varsa ‘weak’ — itfaiyeci gibi: gidersin ama o yoldan dönemezsin.</span></p>
+            <div class="e-yani"><b>Yani:</b> çevrim (tur) içindeki yol asla köprü değildir, çünkü hep alternatif vardır. Tek çıkışlı yer kırılgandır.</div>
+          </div>
+        </div>
+
+      </div>
+      <p class="tip" style="margin-top:14px;text-align:center">✅ Buraya kadar oturduysa yukarıdaki resmi bölümler çocuk oyuncağı. Hadi başlayalım 👇</p>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 1 ============ -->
+  <section class="topic" id="t1" data-nav="1 · Giriş">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 1</span>
+      <h2>Discrete Mathematics'e Giriş</h2>
+      <span class="ch">Oryantasyon</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <p class="lead"><span class="term">Discrete Mathematics</span> (Ayrık Matematik), bilgisayar biliminin matematiksel dilidir. <b>Sürekli</b> (continuous) değil, <b>sayılabilir / ayrık</b> (countable, well-defined) yapılarla ilgilenir.</p>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Sürekli Matematik</span><p style="margin:4px 0">Calculus, limit, türev, integral — kesintisiz büyüklükler.</p></div>
+        <div class="defbox"><span class="lbl">Ayrık Matematik</span><p style="margin:4px 0">Mantık (logic), kümeler (sets), algoritmalar, graflar (graphs), ispatlar (proofs).</p></div>
+      </div>
+      <h4 class="sub">Gerçek hayat & bilgisayar bilimi bağlantıları</h4>
+      <ul class="clean">
+        <li>Koşullu durumlar → <span class="term">logic</span></li>
+        <li>Şifreler & şifreleme → <span class="term">number theory</span></li>
+        <li>Sosyal ağlar → <span class="term">graphs</span></li>
+        <li>Algoritma doğruluğu → <span class="term">proofs</span></li>
+      </ul>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu</div>
+        <p>“Formülü yok, çok teorik, gerçek matematik değil” derler — yanlış. Ayrık matematik <b>düşünme disiplini</b>dir: önce kesin tanım, sonra mantıklı çıkarım. Tanımı ezberleyen değil, tanımı <i>kullanan</i> kazanır.</p>
+      </div>
+      <div class="exam">📝 <b>Sınav ipucu:</b> Vize %40, Final %60. Vize genelde Mantık + Niceleyiciler + Sayı Teorisi + İspat; Final ise Diziler/Tümevarım + Kümeler + Bağıntılar + Graflar ağırlıklıdır.</div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Aşağıdakilerden hangisi tipik bir <b>ayrık matematik</b> konusu <u>değildir</u>?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Graf teorisi</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Mantık ve ispatlar</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">Belirli integral hesabı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Kümeler ve bağıntılar</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>İntegral <b>sürekli</b> matematiğin (calculus) konusudur. Ayrık matematik sayılabilir yapılarla ilgilenir.</div>
+      </div>
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>“Şifreleme / encryption” hangi ayrık matematik dalına dayanır?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Graf teorisi</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Sayı teorisi (number theory)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Calculus</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">İstatistik</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Şifreleme, modüler aritmetik ve asal sayılara dayanır → <b>number theory</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 2 — LOGIC ============ -->
+  <section class="topic" id="t2" data-nav="2 · Mantık">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 2</span>
+      <h2>Mantık ve Bileşik Önermeler <span class="en">(Logic & Compound Statements)</span></h2>
+      <span class="ch">Bölüm 1</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+      <p class="lead"><span class="term">Logic</span> = geçerli akıl yürütmenin (valid reasoning) matematiksel incelemesi. Epp'in vurgusu: <b>mantık sembol oyunu değil, anlamla ilgilidir.</b></p>
+
+      <div class="defbox"><span class="lbl">Önerme (Proposition)</span>
+        <p style="margin:4px 0">Kesin bir doğruluk değeri olan (doğru <b>ya da</b> yanlış, ikisi birden değil) bildiren cümle. Soru, emir veya öznel ifade önerme <u>değildir</u>.</p>
+        <p style="margin:4px 0">✅ “7 asaldır” (D), “12 tektir” (Y) &nbsp;|&nbsp; ❌ “Kapıyı kapat” (emir), “5 asal mı?” (soru)</p>
+      </div>
+
+      <h4 class="sub">Mantıksal Bağlaçlar (Logical Connectives)</h4>
+      <table class="t">
+        <tr><th>Bağlaç</th><th>Sembol</th><th>Adı</th><th>Ne zaman DOĞRU?</th></tr>
+        <tr><td>Değil</td><td>¬p</td><td>Negation (NOT)</td><td>p yanlışken</td></tr>
+        <tr><td>Ve</td><td>p ∧ q</td><td>Conjunction (AND)</td><td><b>Sadece</b> ikisi de doğruyken</td></tr>
+        <tr><td>Veya</td><td>p ∨ q</td><td>Disjunction (OR)</td><td><b>En az biri</b> doğruyken (inclusive)</td></tr>
+        <tr><td>İse</td><td>p → q</td><td>Conditional</td><td>Sadece <b>p doğru, q yanlış</b>ken YANLIŞ</td></tr>
+        <tr><td>Ancak ve ancak</td><td>p ↔ q</td><td>Biconditional</td><td>p ile q <b>aynı</b> değerdeyken</td></tr>
+      </table>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu — En çok burada hata yapılır</div>
+        <p>① <b>OR kapsayıcıdır</b> (inclusive): “online <i>veya</i> elden” ikisi de olsa bile doğru.</p>
+        <p>② <b>p → q nedensellik iddia etmez.</b> Sadece p doğru & q yanlışken yanlıştır. p yanlışsa, q ne olursa olsun ifade <b>doğru</b> (vacuously true).</p>
+      </div>
+
+      <h4 class="sub">Temel Mantıksal Denklikler (Logical Equivalences)</h4>
+      <ul class="clean">
+        <li><b>Implication Law:</b> \( p \rightarrow q \equiv \lnot p \lor q \) &nbsp;— sınavın en sevdiği denklik!</li>
+        <li><b>Double Negation:</b> \( \lnot(\lnot p) \equiv p \)</li>
+        <li><b>Biconditional:</b> \( p \leftrightarrow q \equiv (p\rightarrow q)\land(q\rightarrow p) \)</li>
+        <li><b>De Morgan I:</b> \( \lnot(p \land q) \equiv \lnot p \lor \lnot q \)</li>
+        <li><b>De Morgan II:</b> \( \lnot(p \lor q) \equiv \lnot p \land \lnot q \)</li>
+      </ul>
+
+      <h4 class="sub">Koşullu Önermenin İlişkili Biçimleri</h4>
+      <table class="t">
+        <tr><th>Biçim</th><th>Yapı</th><th>Orijinale denk mi?</th></tr>
+        <tr><td>Orijinal (Original)</td><td>p → q</td><td>—</td></tr>
+        <tr><td>Karşıt (Converse)</td><td>q → p</td><td>❌ Hayır</td></tr>
+        <tr><td>Ters (Inverse)</td><td>¬p → ¬q</td><td>❌ Hayır</td></tr>
+        <tr><td><b>Karşıt-ters (Contrapositive)</b></td><td>¬q → ¬p</td><td>✅ <b>Evet</b></td></tr>
+      </table>
+      <p><b>Altın kural:</b> Orijinal ≡ Contrapositive &nbsp;ve&nbsp; Converse ≡ Inverse. (Çapraz olanlar birbirine denk.)</p>
+
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Totoloji (Tautology)</span><p style="margin:4px 0">Her durumda <b>DOĞRU</b>. Örn: \(p \lor \lnot p\) (üçüncü hâlin imkânsızlığı / law of excluded middle).</p></div>
+        <div class="defbox"><span class="lbl">Çelişki (Contradiction)</span><p style="margin:4px 0">Her durumda <b>YANLIŞ</b>. Örn: \(p \land \lnot p\). Totolojinin değili çelişkidir.</p></div>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Doğruluk Tablosu — temel bağlaçlar</div>
+        <div class="ob">
+          <p>\(p\)= “Sistem güvenli”, \(q\)= “Sistem kararlı”. Tüm operatörleri içeren tablo:</p>
+          <table class="t">
+            <tr><th>p</th><th>q</th><th>¬p</th><th>p∧q</th><th>p∨q</th><th>¬(p∨q)</th><th>p→q</th><th>p↔q</th></tr>
+            <tr><td>D</td><td>D</td><td>Y</td><td>D</td><td>D</td><td>Y</td><td>D</td><td>D</td></tr>
+            <tr><td>D</td><td>Y</td><td>Y</td><td>Y</td><td>D</td><td>Y</td><td>Y</td><td>Y</td></tr>
+            <tr><td>Y</td><td>D</td><td>D</td><td>Y</td><td>D</td><td>Y</td><td>D</td><td>Y</td></tr>
+            <tr><td>Y</td><td>Y</td><td>D</td><td>Y</td><td>Y</td><td>D</td><td>D</td><td>D</td></tr>
+          </table>
+          <p class="tip">Dikkat: p→q satırlarında sadece (D,Y) durumunda Y çıkar. p↔q ise sadece p=q olduğunda D.</p>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Uygulama — Yazılım Kimlik Doğrulama (Authentication)</div>
+        <div class="ob">
+          <p><b>Senaryo:</b> Erişim ancak (şifre doğru P) <b>VE</b> (2FA doğrulandı T) ise verilir. Ayrıca hesap kilitliyse (L) erişim her durumda reddedilir. <b>Soru:</b> P=D, T=D ama L=D iken erişim verilir mi?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol">
+            <div class="sl">Çözüm</div>
+            <div class="step">Model: \(A \leftrightarrow (P \land T) \land \lnot L\)</div>
+            <div class="step">Kural 2: \(L \rightarrow \lnot A\). L doğru olduğundan \(\lnot A\) doğru ⇒ \(A=\) Yanlış.</div>
+            <div class="step">Yerine koyma: \(A=(D \land D)\land \lnot D = D \land Y = \mathbf{Y}\).</div>
+            <div class="step"><b>Sonuç:</b> Erişim <b>reddedilir</b>. Kilitli hesap diğer şartları geçersiz kılar.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 3</span> Uygulama — Uçak Uyarı Sistemi (Çelişki)</div>
+        <div class="ob">
+          <p><b>Senaryo:</b> Motor ısınırsa alarm çalar (\(E \rightarrow A\)). Ama sensör arızalıysa alarm çalmayabilir (\(S \rightarrow \lnot A\)). <b>Soru:</b> E ve S aynı anda doğru olabilir mi?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol">
+            <div class="sl">Çözüm</div>
+            <div class="step">\(E\) doğru ⇒ \(A\) doğru olmalı.</div>
+            <div class="step">\(S\) doğru ⇒ \(A\) yanlış olmalı.</div>
+            <div class="step">\(E \land S\) ⇒ A hem doğru hem yanlış olmalı = <b>çelişki (contradiction)</b>.</div>
+            <div class="step"><b>Sonuç:</b> E ve S birlikte mantıksal tutarsızlık yaratır.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>\(p \rightarrow q\) önermesi <b>hangi</b> durumda yanlıştır?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">p doğru, q doğru</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">p doğru, q yanlış</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">p yanlış, q doğru</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">p yanlış, q yanlış</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Koşullu önerme yalnızca <b>doğru bir öncülden yanlış bir sonuç</b> çıktığında (D→Y) yanlıştır. Diğer üç durumda doğrudur.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>\(p \rightarrow q\)'nun <b>contrapositive</b>'i (karşıt-tersi) nedir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(q \rightarrow p\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\lnot p \rightarrow \lnot q\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\lnot q \rightarrow \lnot p\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(p \land \lnot q\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Contrapositive = \(\lnot q \rightarrow \lnot p\) ve orijinale <b>denktir</b>. A=converse, B=inverse (orijinale denk değil).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>\(\lnot(p \land q)\) aşağıdakilerden hangisine denktir? <span class="en">(De Morgan)</span></span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\lnot p \land \lnot q\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\lnot p \lor \lnot q\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(p \lor q\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\lnot p \rightarrow q\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>De Morgan: değil dağıtılır, <b>∧ → ∨</b>'ye döner. Çeldirici A, ¬(p∨q) için geçerlidir.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>“Eğer x > 5 ise x > 3” ifadesine mantıksal olarak <b>denk</b> olan hangisidir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">x ≤ 5 veya x > 3</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">x > 5 ve x > 3</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">x > 3 ise x > 5</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">x ≤ 5 ve x ≤ 3</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Implication law: \(p\rightarrow q \equiv \lnot p \lor q\). Burada \(\lnot(x>5)\lor(x>3) = (x\le 5)\lor(x>3)\). C, converse olduğu için yanlış çeldiricidir.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>Aşağıdakilerden hangisi bir <b>totolojidir</b> (her zaman doğru)?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(p \land \lnot p\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(p \rightarrow \lnot p\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\((p \land q) \rightarrow p\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(p \leftrightarrow \lnot p\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\((p\land q)\rightarrow p\) daima doğrudur: öncül doğruysa p zaten doğru; öncül yanlışsa koşullu otomatik doğru. A ve D çelişki, B totoloji değil.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>Bir model dağıtılır (D) ⇔ doğrulamayı geçer (V) <b>ve</b> adalet kriterini sağlar (F). \(\lnot D \rightarrow (\lnot V \lor \lnot F)\) ifadesi geçerli (valid) midir?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">Evet — bu bir totolojidir (p→p)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Hayır — yalnızca V=F iken doğru</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Hayır — bir çelişkidir</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Belirsiz, tabloya bağlı</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(D \equiv V\land F\). De Morgan ile \(\lnot D \equiv \lnot V \lor \lnot F\). İfade \((\lnot V\lor\lnot F)\rightarrow(\lnot V\lor\lnot F)\), yani \(p\rightarrow p\) = <b>totoloji</b>, her zaman geçerli.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>\(p \rightarrow q \equiv \lnot p \lor q\) denkliğini bir <b>doğruluk tablosu</b> kurarak ispatla.</span></div>
+        <p class="tip">İpucu: 4 satırlık tabloda iki sütunun da aynı çıktığını göster.</p>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol">
+          <div class="sl">Çözüm</div>
+          <table class="t">
+            <tr><th>p</th><th>q</th><th>¬p</th><th>p→q</th><th>¬p ∨ q</th></tr>
+            <tr><td>D</td><td>D</td><td>Y</td><td>D</td><td>D</td></tr>
+            <tr><td>D</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+            <tr><td>Y</td><td>D</td><td>D</td><td>D</td><td>D</td></tr>
+            <tr><td>Y</td><td>Y</td><td>D</td><td>D</td><td>D</td></tr>
+          </table>
+          <div class="step">Son iki sütun <b>satır satır aynı</b> ⇒ iki önerme her durumda aynı değeri alır ⇒ mantıksal olarak denktir. ∎</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>“Bir grafta döngü (cycle) varsa, o bir ağaç (tree) değildir” cümlesinin <b>converse</b>, <b>inverse</b> ve <b>contrapositive</b>'ini yaz; hangisi orijinale denktir?</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol">
+          <div class="sl">Çözüm</div>
+          <div class="step">p = “döngü var”, q = “ağaç değil”. Orijinal: p → q.</div>
+          <div class="step"><b>Converse</b> (q→p): “Ağaç değilse, döngü vardır.”</div>
+          <div class="step"><b>Inverse</b> (¬p→¬q): “Döngü yoksa, ağaçtır.”</div>
+          <div class="step"><b>Contrapositive</b> (¬q→¬p): “Ağaçsa, döngü yoktur.”</div>
+          <div class="step">Orijinale <b>denk olan: Contrapositive</b>. (Ayrıca converse ≡ inverse.)</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">3</span><span>Bir ağ (network) ancak birincil sunucu <b>veya</b> yedek sunucu çalışırsa ayaktadır: \(N \leftrightarrow (P \lor B)\). Ağ <b>çökmüşse</b> (\(\lnot N\)) ne söylenebilir? De Morgan ile göster.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol">
+          <div class="sl">Çözüm</div>
+          <div class="step">\(\lnot N \rightarrow \lnot(P \lor B)\)</div>
+          <div class="step">De Morgan II: \(\lnot(P \lor B) \equiv \lnot P \land \lnot B\)</div>
+          <div class="step"><b>Sonuç:</b> \(\lnot N \rightarrow (\lnot P \land \lnot B)\) — yani <b>her iki sunucu da çökmüş</b> olmalı.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 3 — QUANTIFIERS ============ -->
+  <section class="topic" id="t3" data-nav="3 · Niceleyiciler">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 3</span>
+      <h2>Niceleyici Önermelerin Mantığı <span class="en">(Quantified Statements)</span></h2>
+      <span class="ch">Bölüm 2</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+      <div class="defbox"><span class="lbl">Yüklem (Predicate / Propositional Function)</span>
+        <p style="margin:4px 0">Bir veya daha çok değişkene bağlı ifade: \(P(x)\). Tek başına önerme <u>değildir</u>; değişkene değer atanınca <b>veya</b> bir niceleyici eklenince önerme olur.</p>
+        <p style="margin:4px 0">Örn: \(P(x): x>5\). \(P(7)\)=D, \(P(2)\)=Y.</p>
+      </div>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Evrensel — Universal ∀</span><p style="margin:4px 0">“Her / bütün”. \(\forall x\, P(x)\): domaindeki <b>her</b> eleman için P(x) doğru. <br>Yanlışlamak için <b>tek bir counterexample</b> yeter.</p></div>
+        <div class="defbox"><span class="lbl">Varlıksal — Existential ∃</span><p style="margin:4px 0">“En az bir / vardır”. \(\exists x\, P(x)\): P(x)'i doğru yapan <b>en az bir</b> x var.</p></div>
+      </div>
+
+      <h4 class="sub">İç İçe Niceleyiciler (Nested Quantifiers) — SIRA ÖNEMLİDİR</h4>
+      <p>\(\forall x\,\exists y\, P(x,y)\) ile \(\exists y\,\forall x\, P(x,y)\) <b>farklı</b> anlamlara gelir.</p>
+      <ul class="clean">
+        <li>\(\forall x\,\exists y\,(y>x)\): “Her sayıdan büyük <b>bir</b> sayı vardır” → <b>Doğru</b> (\(y=x+1\) seç).</li>
+        <li>\(\exists y\,\forall x\,(y>x)\): “<b>Tüm</b> sayılardan büyük tek bir sayı vardır” → <b>Yanlış</b> (gerçel sayılar sınırsız).</li>
+      </ul>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu</div>
+        <p>\(\exists\forall\) her zaman \(\forall\exists\)'den <b>daha güçlü</b> bir iddiadır. “Tek bir çözüm tüm problemleri çözer” (∃∀) genelde yanlış; “her problemin bir çözümü var” (∀∃) çoğu zaman doğru. Sınavda cümleyi formüle çevirirken <b>önce dıştaki niceleyiciye</b> bak.</p>
+      </div>
+
+      <h4 class="sub">Niceleyicilerin Değili (Negation) — Altın Kural</h4>
+      <div class="defbox">
+        <p style="margin:4px 0">① \(\lnot(\forall x\, P(x)) \equiv \exists x\, \lnot P(x)\) &nbsp; (“hepsi” → “en az biri değil”)</p>
+        <p style="margin:4px 0">② \(\lnot(\exists x\, P(x)) \equiv \forall x\, \lnot P(x)\) &nbsp; (“en az bir var” → “hiçbiri yok”)</p>
+        <p style="margin:4px 0"><b>Kural:</b> Değil içeri girince niceleyici <b>ters döner</b> (∀↔∃) ve yüklem değillenir.</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnek</h3>
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK</span> Değil alma + iç içe niceleyici</div>
+        <div class="ob">
+          <p>“Her veri kümesi için iyi çalışan bir model vardır” ifadesinin formülünü ve değilini yaz.</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol">
+            <div class="sl">Çözüm</div>
+            <div class="step">İfade: \(\forall d\,\exists m\, \text{Good}(m,d)\)</div>
+            <div class="step">Değili: \(\lnot \forall d\,\exists m\,\text{Good}(m,d) \equiv \exists d\,\forall m\,\lnot\text{Good}(m,d)\)</div>
+            <div class="step">Yorum: “Öyle bir veri kümesi vardır ki <b>hiçbir model</b> onda iyi çalışmaz.”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli <span class="en" style="font-size:.7rem">(slayttaki uygulama soruları)</span></h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Bulut sağlayıcı iddiası: “Her kullanıcı isteği için, başarılı yanıt veren <b>en az bir</b> sunucu vardır.” Doğru formülleştirme?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\exists r\,\forall s\; \text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\forall r\,\exists s\; \text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\exists s\,\forall r\; \text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\forall r\,\forall s\; \text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>“Her istek” = \(\forall r\), “en az bir sunucu” = \(\exists s\). Sıra: \(\forall r\,\exists s\). C, “tek sunucu tüm istekleri karşılar” anlamına gelir (çok güçlü, yanlış).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>Aynı tanımlarla, \(\forall r\,\exists s\;\text{Success}(r,s)\)'in <b>değili</b> nedir?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\exists r\,\exists s\;\lnot\text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\forall r\,\forall s\;\lnot\text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\exists r\,\forall s\;\lnot\text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\forall r\,\exists s\;\lnot\text{Success}(r,s)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Adım adım: \(\lnot\forall r\,\exists s\,S = \exists r\,\lnot\exists s\,S = \exists r\,\forall s\,\lnot S\). Anlam: “Öyle bir istek var ki <b>hiçbir</b> sunucu onu başaramaz” — kritik bir arıza durumu.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>Güvenlik mühendisi: “<b>Güvensiz hiçbir</b> bağlantı yoktur.” Buna denk ifade? (Insecure(c): c güvensizdir)</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\exists c\;\text{Insecure}(c)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\forall c\;\text{Insecure}(c)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\forall c\;\lnot\text{Insecure}(c)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\exists c\;\lnot\text{Insecure}(c)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>“Güvensiz hiçbir bağlantı yok” = \(\lnot\exists c\,\text{Insecure}(c) \equiv \forall c\,\lnot\text{Insecure}(c)\): “her bağlantı güvenlidir.”</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>“Her engel, <b>en az bir</b> sensör tarafından algılanır.” (Detect(s,o): s sensörü o engelini algılar) Doğru ifade?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\exists s\,\forall o\;\text{Detect}(s,o)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\forall s\,\exists o\;\text{Detect}(s,o)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\forall o\,\exists s\;\text{Detect}(s,o)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\exists o\,\forall s\;\text{Detect}(s,o)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>“Her engel” = \(\forall o\), “en az bir sensör” = \(\exists s\). A, “tek bir sensör tüm engelleri görür” der — farklı ve daha güçlü iddia.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>“Kıyaslama setindeki <b>her</b> veri kümesinde iyi çalışan <b>tek bir</b> model vardır.” Doğru formülleştirme?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\forall m\,\exists d\;\text{Good}(m,d)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\exists m\,\forall d\;\text{Good}(m,d)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\forall d\,\exists m\;\text{Good}(m,d)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\exists d\,\forall m\;\text{Good}(m,d)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>“Tek bir model” = \(\exists m\) (dışta), “her veri” = \(\forall d\). \(\exists m\,\forall d\). C ile karıştırma: C “her veri için (ayrı ayrı) bir model var” der — daha zayıf.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>“<b>Her</b> üretilen parça denetimi geçmez (Not every part passes).” Buna denk olan?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\forall x\;\lnot\text{Pass}(x)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\forall x\;\text{Pass}(x)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\exists x\;\lnot\text{Pass}(x)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\lnot\exists x\;\lnot\text{Pass}(x)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>“Not every passes” = \(\lnot\forall x\,\text{Pass}(x) \equiv \exists x\,\lnot\text{Pass}(x)\): “geçmeyen <b>en az bir</b> parça vardır.” A çeldiricisi (“hiçbiri geçmez”) çok daha güçlü, yanlış.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>\(\forall x \in \mathbb{R},\ x>0\) ifadesini Türkçeye çevir, değilini yaz ve hangisinin doğru olduğunu söyle.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Anlam: “Bütün gerçel sayılar pozitiftir.” → <b>Yanlış</b>.</div>
+          <div class="step">Değil: \(\exists x \in \mathbb{R},\ x \le 0\) → “Pozitif olmayan bir gerçel sayı vardır.” → <b>Doğru</b> (örn. x=0).</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>\(\forall x\,\exists y\,(x+y=0)\) (gerçel sayılarda) doğru mu? \(\exists y\,\forall x\,(x+y=0)\) doğru mu? Farkı açıkla.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">\(\forall x\,\exists y\,(x+y=0)\): Her x için \(y=-x\) seçeriz ⇒ <b>Doğru</b>. (y, x'e bağlı olabilir.)</div>
+          <div class="step">\(\exists y\,\forall x\,(x+y=0)\): Tek bir y tüm x'ler için işe yaramalı — imkânsız ⇒ <b>Yanlış</b>.</div>
+          <div class="step">Fark: ikinci ifadede y önce sabitlenir, x'e bağlı olamaz. <b>Niceleyici sırası anlamı değiştirir.</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 3 — NUMBER THEORY ============ -->
+  <section class="topic" id="t4" data-nav="3 · Sayı Teorisi">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 3</span>
+      <h2>Sayı Teorisi <span class="en">(Number Theory)</span></h2>
+      <span class="ch">Bölüm 3 · Giriş</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+      <p class="lead">Sayı teorisi, tam sayılar üzerine ispat yapmanın <b>dilini ve araçlarını</b> verir. İspat teknikleri (direct, contradiction, induction) bu kavramlara dayanır.</p>
+
+      <h4 class="sub">1. Bölünebilirlik (Divisibility)</h4>
+      <div class="defbox"><span class="lbl">Tanım</span>
+        <p style="margin:4px 0">\(a \mid b\) (a, b'yi böler) ⟺ öyle bir tam sayı \(k\) vardır ki \(b = ak\). Yani b, a'nın tam katıdır, kalan yok.</p>
+        <p style="margin:4px 0">Örn: \(3 \mid 12\) çünkü \(12 = 3\times 4\).</p>
+      </div>
+      <table class="t">
+        <tr><th>Özellik</th><th>Kural</th><th>Örnek</th></tr>
+        <tr><td>Geçişlilik (transitive)</td><td>\(a\mid b\) ve \(b\mid c\) ⇒ \(a\mid c\)</td><td>2|6, 6|18 ⇒ 2|18</td></tr>
+        <tr><td>Toplama</td><td>\(a\mid b\) ve \(a\mid c\) ⇒ \(a\mid(b+c)\)</td><td>3|12, 3|15 ⇒ 3|27</td></tr>
+        <tr><td>Çarpma</td><td>\(a\mid b\) ⇒ \(a\mid bc\)</td><td>3|9 ⇒ 3|45</td></tr>
+      </table>
+
+      <h4 class="sub">2. Modüler Aritmetik (Modular Arithmetic)</h4>
+      <div class="defbox"><span class="lbl">Tanım</span>
+        <p style="margin:4px 0">\(a \equiv b \pmod{n}\) ⟺ \(n \mid (a-b)\). Yani a ve b, n'e bölününce <b>aynı kalanı</b> verir.</p>
+        <p style="margin:4px 0">Örn: \(17 \equiv 5 \pmod{12}\) çünkü \(17-5=12\) ve \(12\mid 12\).</p>
+      </div>
+      <p>Özellikler: \(a\equiv b \Rightarrow a+c \equiv b+c\) ve \(ac \equiv bc \pmod n\). Kriptografi, hash, saat aritmetiğinin temeli.</p>
+
+      <h4 class="sub">3. Parite (Parity — Tek/Çift)</h4>
+      <ul class="clean">
+        <li>Çift: \(n=2k\); &nbsp; Tek: \(n=2k+1\) (bir \(k\in\mathbb{Z}\) için).</li>
+        <li>Çift+Çift=Çift, Tek+Tek=Çift, Çift×herhangi=Çift, Tek×Tek=Tek, Tek²=Tek.</li>
+      </ul>
+
+      <h4 class="sub">4. EBOB (GCD) & Aralarında Asal (Coprime)</h4>
+      <div class="defbox"><span class="lbl">Tanım</span>
+        <p style="margin:4px 0">\(\gcd(a,b)\) = ikisini de bölen en büyük tam sayı. \(\gcd(a,b)=1\) ise a ve b <b>aralarında asaldır</b> (coprime).</p>
+        <p style="margin:4px 0">Örn: \(\gcd(12,18)=6\); 8 ile 15 aralarında asal (\(\gcd=1\)).</p>
+      </div>
+
+      <h4 class="sub">5. Asal Sayılar & Aritmetiğin Temel Teoremi</h4>
+      <div class="defbox"><span class="lbl">Fundamental Theorem of Arithmetic</span>
+        <p style="margin:4px 0">1'den büyük her tam sayı, asal çarpanların çarpımı olarak <b>tek bir biçimde</b> yazılır. Örn: \(60 = 2^2 \times 3 \times 5\).</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Şifreleme — \(C \equiv 7M \pmod{26}\)</div>
+        <div class="ob">
+          <p>Mesaj \(M=15\). Şifreli hâli \(C\) nedir?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">\(C = 7 \times 15 = 105\)</div>
+            <div class="step">\(105 = 26\times 4 + 1\) ⇒ kalan \(=1\)</div>
+            <div class="step"><b>C = 1.</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Saat Aritmetiği</div>
+        <div class="ob">
+          <p>Saat 3:00'ı gösteriyor. 50 saat sonra saat kaç olur?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">Saat mod 12 çalışır: \(50 = 12\times 4 + 2\) ⇒ \(50 \equiv 2 \pmod{12}\)</div>
+            <div class="step">Yeni saat: \(3 + 2 = 5\). <b>Cevap: 5:00.</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>\(C \equiv 7M \pmod{26}\) şifreleme formülünde \(M=15\) için \(C=?\)</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">1</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">3</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">5</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">7</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(7\times15=105\), \(105 = 26\cdot4+1\) ⇒ \(C=1\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>İki makine birlikte çalışıyor: A her <b>18 sn</b>, B her <b>24 sn</b>. Tekrar aynı anda ne zaman çalışırlar?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">36 sn</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">48 sn</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">72 sn</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">120 sn</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>EKOK (LCM) gerekir. \(18=2\cdot3^2\), \(24=2^3\cdot3\) ⇒ \(\text{LCM}=2^3\cdot3^2=8\times9=72\) sn.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>Saat 3:00 iken <b>50 saat</b> sonra saat kaç olur?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">1</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">3</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">5</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">9</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(50 \bmod 12 = 2\), \(3+2=5\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>Aşağıdakilerden hangisi <b>her zaman</b> doğrudur?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Tek + Tek = Tek</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Tek × Tek = Tek</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Çift + Tek = Çift</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Çift × Çift = Tek</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\((2a{+}1)(2b{+}1)=2(2ab{+}a{+}b)+1\) = Tek. A→Çift, C→Tek, D→Çift olur.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>\(\gcd(a,b)=1\) ise a ve b'ye ne denir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Asal sayılar</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Aralarında asal (coprime)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Birbirinin katı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Eşit</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Ortak böleni sadece 1 olan sayılar <b>aralarında asaldır</b> (relatively prime). Kendileri asal olmak zorunda değil (örn. 8 ve 15).</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>\(60\) sayısını asal çarpanlarına ayır ve böylece kaç tane pozitif böleni olduğunu bul.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">\(60 = 2^2 \times 3^1 \times 5^1\) (Aritmetiğin Temel Teoremi).</div>
+          <div class="step">Bölen sayısı = \((2+1)(1+1)(1+1) = 3\cdot2\cdot2 = \mathbf{12}\) pozitif bölen.</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>\(17 \equiv 5 \pmod{12}\) olduğunu tanımdan göster. Ardından \(17+10 \equiv ? \pmod{12}\) bul.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">\(17-5=12\) ve \(12\mid 12\) ⇒ \(17\equiv5\pmod{12}\). ✓</div>
+          <div class="step">Toplama özelliği: \(17+10 \equiv 5+10 = 15 \equiv 3 \pmod{12}\) (çünkü 15−3=12).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 4 — PROOFS ============ -->
+  <section class="topic" id="t5" data-nav="4 · İspat Yöntemleri">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 4</span>
+      <h2>İspat Yöntemleri <span class="en">(Methods of Proof)</span></h2>
+      <span class="ch">Bölüm 3</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+      <p class="lead">Bir <span class="term">proof</span>, bir ifadenin tanımlar, aksiyomlar, önceki sonuçlar ve mantık kurallarıyla <b>doğru olmak zorunda olduğunu</b> gösteren akıl yürütmedir. Beş ana yöntem + varlık ispatları:</p>
+
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">1. Doğrudan (Direct)</span><p style="margin:4px 0">\(P\rightarrow Q\) için: <b>P'yi doğru kabul et</b>, mantık/cebirle <b>Q'ya ulaş</b>.</p></div>
+        <div class="defbox"><span class="lbl">2. Karşıt-ters (Contrapositive)</span><p style="margin:4px 0">\(P\rightarrow Q \equiv \lnot Q\rightarrow\lnot P\). “Q yanlışsa P yanlıştır”ı ispatla.</p></div>
+        <div class="defbox"><span class="lbl">3. Çelişki (Contradiction)</span><p style="margin:4px 0">İfadenin <b>tersini</b> kabul et, imkânsızlığa (⊥) ulaş ⇒ ifade doğrudur.</p></div>
+        <div class="defbox"><span class="lbl">4. Durumlara Ayırma (Cases)</span><p style="margin:4px 0">Domaini <b>kapsayıcı + ayrık</b> durumlara böl, her durumda ispatla.</p></div>
+      </div>
+      <div class="defbox"><span class="lbl">5. Çift Yönlü (Biconditional)</span><p style="margin:4px 0">\(P\leftrightarrow Q\) için <b>iki yönü de</b> ispatla: \((\Rightarrow)\ P\rightarrow Q\) ve \((\Leftarrow)\ Q\rightarrow P\).</p></div>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">6a. Yapıcı Varlık (Constructive)</span><p style="margin:4px 0">Nesneyi <b>açıkça inşa et</b> ve özelliği sağladığını göster.</p></div>
+        <div class="defbox"><span class="lbl">6b. Yapıcı Olmayan (Nonconstructive)</span><p style="margin:4px 0">Nesneyi göstermeden <b>var olmak zorunda</b> olduğunu kanıtla (örn. güvercin yuvası).</p></div>
+      </div>
+
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu — Hangi yöntemi seçmeli?</div>
+        <p>• “n² çift ise n çifttir” gibi ifadelerde <b>doğrudan ispat zordur</b> (karekök belirsiz) → <b>contrapositive</b> kullan.</p>
+        <p>• “√2 irrasyoneldir”, “asal sonsuzdur” gibi <b>olumsuzluk/sonsuzluk</b> içerenlerde → <b>contradiction</b>.</p>
+        <p>• İfade “tek/çift”, “mod 3” gibi parçalanıyorsa → <b>cases</b>.</p>
+      </div>
+
+      <h4 class="sub">🕊️ Güvercin Yuvası İlkesi (Pigeonhole Principle)</h4>
+      <div class="defbox"><span class="lbl">İlke</span>
+        <p style="margin:4px 0">\(n\) nesne \(k\) kutuya konursa ve \(n>k\) ise, <b>en az bir kutuda ≥2 nesne</b> vardır.</p>
+        <p style="margin:4px 0">Güçlü biçim: en az bir kutuda \(\lceil n/k \rceil\) nesne bulunur.</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Contrapositive — “\(n^2\) çift ise \(n\) çifttir”</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm (Karşıt-ters)</div>
+            <div class="step">Contrapositive: “\(n\) tek ise \(n^2\) tektir.”</div>
+            <div class="step">\(n=2k+1\) kabul et. \(n^2=(2k+1)^2 = 4k^2+4k+1 = 2(2k^2+2k)+1\).</div>
+            <div class="step">Bu \(2m+1\) biçiminde ⇒ \(n^2\) tek. Contrapositive doğru ⇒ orijinal doğru. ∎</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Çelişki — “\(\sqrt{2}\) irrasyoneldir”</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm (Çelişki)</div>
+            <div class="step">Tersini kabul: \(\sqrt2 = p/q\), \(\gcd(p,q)=1\) (sadeleşmiş).</div>
+            <div class="step">Kare al: \(2 = p^2/q^2 \Rightarrow p^2 = 2q^2\) ⇒ \(p^2\) çift ⇒ \(p\) çift, \(p=2k\).</div>
+            <div class="step">Yerine koy: \(4k^2 = 2q^2 \Rightarrow q^2 = 2k^2\) ⇒ \(q\) da çift.</div>
+            <div class="step">p ve q ikisi de çift ⇒ ortak çarpan 2 ⇒ \(\gcd=1\) ile <b>çelişki</b>. ∎</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 3</span> Durumlara Ayırma — “\(n(n+1)\) daima çifttir”</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm (Cases)</div>
+            <div class="step"><b>Durum 1:</b> n çift, \(n=2k\) ⇒ \(n(n+1)=2k(n+1)\) çift.</div>
+            <div class="step"><b>Durum 2:</b> n tek ⇒ \(n+1=2(k+1)\) çift ⇒ çarpım çift.</div>
+            <div class="step">Her tam sayı tek ya da çift olduğundan ifade tüm n için doğru. ∎</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 4</span> Güvercin Yuvası — 500 çalışan ID'si</div>
+        <div class="ob">
+          <p>500 farklı ID var; \(f(n)=\) ID'nin son iki hanesi (\(00\)–\(99\)). İki farklı ID'nin son iki hanesinin aynı olduğunu göster.</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm (Pigeonhole)</div>
+            <div class="step">Kutular: 00–99 arası 100 olası son-iki-hane.</div>
+            <div class="step">Nesneler: 500 ID. \(500 > 100\).</div>
+            <div class="step">Pigeonhole ⇒ en az bir kutuya ≥2 ID düşer ⇒ son iki hanesi aynı iki farklı ID vardır. ∎ (Aslında \(\lceil 500/100\rceil=5\) ID bile aynı olabilir.)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>\(P\rightarrow Q\)'yu ispatlamak için hangi denklikten <b>contrapositive</b> yöntemi doğar?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(P\rightarrow Q \equiv Q\rightarrow P\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(P\rightarrow Q \equiv \lnot Q\rightarrow\lnot P\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(P\rightarrow Q \equiv \lnot P\rightarrow\lnot Q\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(P\rightarrow Q \equiv P\land\lnot Q\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Contrapositive \(\lnot Q\rightarrow\lnot P\) orijinale denktir. A=converse, C=inverse (denk değil).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>“\(\sqrt2\) irrasyoneldir” ispatında hangi yöntem kullanılır?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Doğrudan ispat</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Çelişki (contradiction)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Tümevarım</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Yapıcı varlık ispatı</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Rasyonel olduğunu varsayıp \(\gcd(p,q)=1\) ile çelişkiye varılır → <b>contradiction</b>.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>Çelişki yönteminde \(\sqrt2=p/q\) için neden \(\gcd(p,q)=1\) varsayılır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">İşlemi kolaylaştırmak için</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">İkisinin de çift çıkması bu varsayımla çelişsin diye</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">p,q asal olsun diye</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">q≠0 garantilemek için</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>İspatın sonunda p ve q'nun <b>ikisinin de çift</b> olduğu çıkar; bu, “sadeleşmiş kesir” (gcd=1) varsayımıyla çelişir — çelişkinin kaynağı budur.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>13 kişi varsa, en az ikisinin aynı ayda doğduğunu hangi ilke garantiler?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Tümevarım</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Güvercin yuvası (pigeonhole)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">De Morgan</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Çelişki</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>13 kişi (nesne) > 12 ay (kutu) ⇒ pigeonhole ile bir aya ≥2 kişi düşer.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>\(P\leftrightarrow Q\) biçimli bir ifadeyi ispatlamak için ne yapılır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Sadece \(P\rightarrow Q\) ispatlanır</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Hem \(P\rightarrow Q\) hem \(Q\rightarrow P\) ispatlanır</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Sadece bir counterexample bulunur</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Contrapositive yeterlidir</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(P\leftrightarrow Q \equiv (P\rightarrow Q)\land(Q\rightarrow P)\) — <b>iki yön de</b> gerekir.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>Durumlara ayırma (proof by cases) yönteminde durumların sağlaması gereken iki şart nedir?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">Kapsayıcı (her x bir duruma girer) ve ayrık (durumlar çakışmaz)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Sonlu ve sayılabilir</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Simetrik ve geçişli</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Tekrarlı ve sıralı</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Durumlar <b>comprehensive</b> (her eleman en az bir duruma düşmeli) ve <b>mutually exclusive</b> (aynı anda iki duruma düşmemeli) olmalı.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span><b>Doğrudan ispat:</b> n çift ise paketler artıksız ikişerli gruplanabilir. İspatla.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">n çift kabul: \(n=2k\), \(k\in\mathbb{Z}\).</div>
+          <div class="step">İkişerli grup sayısı \(=\dfrac{n}{2}=\dfrac{2k}{2}=k\).</div>
+          <div class="step">k tam sayı ⇒ gruplama tam, artık yok. ∎</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span><b>Durumlara ayırma:</b> Her gerçel x için \(|x| \ge x\) olduğunu ispatla.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step"><b>Durum 1:</b> \(x\ge0\) ⇒ \(|x|=x\) ⇒ \(|x|=x\ge x\). ✓</div>
+          <div class="step"><b>Durum 2:</b> \(x<0\) ⇒ \(|x|=-x\). \(-x\ge x\) ⟺ \(0\ge 2x\), \(x<0\) olduğundan doğru. ✓</div>
+          <div class="step">Her gerçel sayı bu iki durumdan birine girer ⇒ ispat tamam. ∎</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">3</span><span><b>Yapıcı varlık:</b> \(3x \equiv 1 \pmod 7\) olacak bir tam sayı x'in var olduğunu (inşa ederek) göster.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">x=5 dene: \(3\times5=15\), \(15 = 7\times2+1 \Rightarrow 15\equiv1\pmod7\). ✓</div>
+          <div class="step">Demek ki x=5, 3'ün mod 7'deki çarpımsal tersidir; nesne açıkça inşa edildi. ∎</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 5 — SEQUENCES/INDUCTION/RECURSION ============ -->
+  <section class="topic" id="t6" data-nav="5 · Diziler & Tümevarım">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 5</span>
+      <h2>Diziler, Tümevarım & Özyineleme <span class="en">(Sequences, Induction, Recursion)</span></h2>
+      <span class="ch">Bölüm 4</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+
+      <h4 class="sub">1. Diziler (Sequences)</h4>
+      <p>Bir <span class="term">sequence</span>, belirli bir kurala uyan <b>sıralı</b> nesneler listesidir. Kümeden farkı: <b>sıra önemlidir</b>. İki tanımlama yolu:</p>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Açık Formül (Explicit)</span><p style="margin:4px 0">Terim doğrudan n'den hesaplanır. \(a_n = 3n+2 \Rightarrow 5,8,11,\dots\)</p></div>
+        <div class="defbox"><span class="lbl">Özyineli (Recursive)</span><p style="margin:4px 0">Terim önceki terim(ler)e bağlı. \(a_1=5,\ a_n=a_{n-1}+3 \Rightarrow 5,8,11,\dots\)</p></div>
+      </div>
+      <table class="t">
+        <tr><th>Dizi tipi</th><th>Kural</th><th>Genel terim</th><th>Örnek</th></tr>
+        <tr><td>Aritmetik</td><td>Sabit <b>d</b> ekle</td><td>\(a_n=a_1+(n-1)d\)</td><td>5, 8, 11, 14</td></tr>
+        <tr><td>Geometrik</td><td>Sabit <b>r</b> ile çarp</td><td>\(a_n=a_1\,r^{\,n-1}\)</td><td>3, 6, 12, 24</td></tr>
+        <tr><td>Özyineli</td><td>Önceki terim(ler)</td><td>\(F_n=F_{n-1}+F_{n-2}\)</td><td>Fibonacci 0,1,1,2,3,5</td></tr>
+      </table>
+
+      <h4 class="sub">2. Matematiksel Tümevarım (Mathematical Induction)</h4>
+      <div class="defbox"><span class="lbl">Domino Mantığı 🁢</span>
+        <p style="margin:4px 0"><b>Adım 1 — Base Case:</b> İfade başlangıç değerinde (genelde n=1 veya 0) doğru. (İlk domino düşer.)</p>
+        <p style="margin:4px 0"><b>Adım 2 — Hipotez:</b> Keyfi bir k için doğru kabul et: \(P(k)\).</p>
+        <p style="margin:4px 0"><b>Adım 3 — Inductive Step:</b> \(P(k)\Rightarrow P(k+1)\) göster. (k düşerse k+1 de düşer.)</p>
+        <p style="margin:4px 0">⇒ Tüm n'ler için doğru.</p>
+      </div>
+
+      <h4 class="sub">3. Özyineleme (Recursion)</h4>
+      <p>Bir problemi <b>kendisinin daha küçük bir versiyonu</b> cinsinden tanımlamak. İki zorunlu parça: <b>base case</b> (başlangıç/durma) + <b>recursive rule</b> (sonrakini üretme).</p>
+      <ul class="clean">
+        <li><b>Özyineli fonksiyon:</b> \(f(0)=1,\ f(n)=n\cdot f(n-1)\) → faktöriyel \(n!\)</li>
+        <li><b>Recursion vs Iteration:</b> recursion bir <i>tanımlama</i> biçimi, iteration <i>hesaplama</i> (döngü) biçimi.</li>
+        <li><b>Closed form:</b> \(a_1=4,\ a_n=a_{n-1}+3\) özyinelisinin kapalı formu \(a_n=3n+1\).</li>
+      </ul>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu</div>
+        <p>Tümevarımda en kritik adım <b>inductive step</b>'tir: \(P(k)\)'yi (hipotezi) işin içine <b>mutlaka katmalısın</b>. Sadece \(k+1\)'i hesaplayıp “oldu” demek puan kaybettirir — hipotezi nerede kullandığını açıkça yaz.</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Tümevarım — \(1+2+4+\dots+2^n = 2^{n+1}-1\)</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm (İndüksiyon)</div>
+            <div class="step"><b>Base (n=0):</b> Sol \(=1\); Sağ \(=2^{1}-1=1\). ✓</div>
+            <div class="step"><b>Hipotez:</b> \(1+2+\dots+2^k = 2^{k+1}-1\) doğru kabul.</div>
+            <div class="step"><b>Adım (n=k+1):</b> Sol \(=(2^{k+1}-1)+2^{k+1} = 2\cdot2^{k+1}-1 = 2^{k+2}-1\). ✓</div>
+            <div class="step">İstenen sonuç bu ⇒ tüm \(n\ge0\) için doğru. ∎</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Tümevarım (bölünebilirlik) — \(8 \mid (3^{2n}-1)\)</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>Base (n=1):</b> \(3^{2}-1=9-1=8\), \(8\mid8\). ✓</div>
+            <div class="step"><b>Hipotez:</b> \(3^{2k}-1=8m\) (bir m için).</div>
+            <div class="step"><b>Adım:</b> \(3^{2(k+1)}-1 = 9\cdot3^{2k}-1 = 9(3^{2k}-1)+8 = 9(8m)+8 = 8(9m+1)\).</div>
+            <div class="step">8'in katı ⇒ \(P(k+1)\) doğru. ∎</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 3</span> Özyineli denge — \(T_n = 0.8\,T_{n-1}+3,\ T_0=25\)</div>
+        <div class="ob">
+          <p>Cihaz sıcaklık farkı: her dakika %20 azalır (= %80 kalır), +3°C ısı eklenir. İlk birkaç terim ve uzun vadeli denge?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">\(T_1=0.8(25)+3=23\), \(T_2=0.8(23)+3=21.4\), \(T_3=20.12\), \(T_4=19.096\) — <b>azalıyor</b>.</div>
+            <div class="step"><b>Denge (equilibrium):</b> \(L=0.8L+3 \Rightarrow 0.2L=3 \Rightarrow L=15\).</div>
+            <div class="step">Sıcaklık farkı zamanla <b>15°C</b>'ye yaklaşır (kararlı değer).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 4</span> Yineleme bağıntısından kapalı form — \(T(n)=T(n-1)+2n+1,\ T(1)=4\)</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">İlk terimler: \(T(2)=9,\ T(3)=16,\ T(4)=25,\ T(5)=36\) — tam kareler! (3²,4²,5²,6²)</div>
+            <div class="step">Açılım: \(T(n)=T(1)+\sum_{k=2}^{n}(2k+1)=4+\big(n(n+1)-2\big)+(n-1)=n^2+2n+1\).</div>
+            <div class="step"><b>Kapalı form:</b> \(T(n)=(n+1)^2\). Doğrulama: \(T(5)=36=6^2\). ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Aritmetik dizide \(a_1=20,\ d=0.8\). \(a_{15}=?\)</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">28.0</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">31.2</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">32.0</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">12.0</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(a_{15}=20+(15-1)(0.8)=20+11.2=31.2\). (n−1 kullanmaya dikkat!)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>Geometrik dizi \(a_n=100(0.9)^{n-1}\). 8. terim (\(a_8\)) yaklaşık kaçtır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">≈ 65.6</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">≈ 47.8</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">≈ 90.0</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">≈ 100</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(a_8=100(0.9)^{7}\approx100\times0.478=47.8\). Üs \(n-1=7\) olur.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>Tümevarımda “domino k düşerse k+1 de düşer” adımının karşılığı nedir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Base case</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Inductive step</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Sonuç</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Counterexample</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(P(k)\Rightarrow P(k+1)\) = <b>inductive step</b>. İlk dominonun düşmesi = base case.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>\(T_n=0.85\,T_{n-1}+120\) dizisinin uzun vadeli denge değeri (equilibrium) nedir?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">120</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">1000</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">800</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">705</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(L=0.85L+120 \Rightarrow 0.15L=120 \Rightarrow L=800\). (Bakteri popülasyonu örneği.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>\(f(0)=1,\ f(n)=n\cdot f(n-1)\) hangi fonksiyonu tanımlar?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">Faktöriyel \(n!\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Fibonacci</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Üs alma \(2^n\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Aritmetik dizi</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(n\cdot f(n-1)\) ile \(n!=n\cdot(n-1)!\) — özyineli faktöriyel tanımı.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>Tümevarımla ispatla: \(1+2+3+\dots+n = \dfrac{n(n+1)}{2}\).</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step"><b>Base (n=1):</b> Sol=1; Sağ=\(\frac{1\cdot2}{2}=1\). ✓</div>
+          <div class="step"><b>Hipotez:</b> \(1+\dots+k=\frac{k(k+1)}{2}\).</div>
+          <div class="step"><b>Adım:</b> \(1+\dots+k+(k+1)=\frac{k(k+1)}{2}+(k+1)=(k+1)\!\left(\frac{k}{2}+1\right)=\frac{(k+1)(k+2)}{2}\). ✓ ∎</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>Bir cihaz başlangıçta ortamdan 25°C sıcak; \(T_n=0.8T_{n-1}+3\). \(T_1,T_2\)'yi hesapla ve dengeye yaklaşıp yaklaşmadığını yorumla.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">\(T_1=0.8\times25+3=23\), \(T_2=0.8\times23+3=21.4\). Değerler azalıyor.</div>
+          <div class="step">Denge: \(L=0.8L+3\Rightarrow L=15\). Sıcaklık farkı 15°C'ye doğru <b>azalarak kararlılaşır</b> (soğutma ile ısı üretimi dengelenir).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 6 — SET THEORY ============ -->
+  <section class="topic" id="t7" data-nav="6 · Kümeler">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 6</span>
+      <h2>Küme Teorisi <span class="en">(Set Theory)</span></h2>
+      <span class="ch">Bölüm 5</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+      <p class="lead">Kümeler; kullanıcılar, durumlar, izinler, veri yapıları gibi sistemleri modellemenin temelidir. Bir sistem çoğu zaman \(\text{Sistem}=(U,R,P)\) gibi kümeler ve bağıntılarla yazılır (örn. izin bağıntısı \(P \subseteq U\times R\)).</p>
+
+      <h4 class="sub">Temel İşlemler</h4>
+      <ul class="clean">
+        <li><b>Birleşim</b> \(A\cup B\), <b>Kesişim</b> \(A\cap B\), <b>Fark</b> \(A-B\) (A'da olup B'de olmayanlar).</li>
+        <li>Örn: \(S=\{auth,payment,inventory,shipping\}\), \(Active=\{auth,inventory\}\) ⇒ \(Inactive = S-Active = \{payment,shipping\}\).</li>
+      </ul>
+
+      <h4 class="sub">Kuvvet Kümesi (Power Set)</h4>
+      <div class="defbox"><span class="lbl">Tanım & Sayısı</span>
+        <p style="margin:4px 0">\(P(A)=\{B \mid B\subseteq A\}\) — A'nın <b>tüm alt kümelerinin</b> kümesi. Eğer \(|A|=n\) ise \(|P(A)|=2^n\).</p>
+        <p style="margin:4px 0">Bilgisayar bilimi: NFA→DFA dönüşümünde durum uzayı \(P(Q)\); n bileşenin arıza konfigürasyonları \(2^n\).</p>
+      </div>
+
+      <h4 class="sub">Kartezyen Çarpım (Cartesian Product)</h4>
+      <div class="defbox"><span class="lbl">Tanım & Sayısı</span>
+        <p style="margin:4px 0">\(A\times B=\{(a,b)\mid a\in A, b\in B\}\). <b>Sıra önemli:</b> \((a,b)\ne(b,a)\).</p>
+        <p style="margin:4px 0">\(|A\times B|=|A|\cdot|B|\); &nbsp; \(|A\times B\times C|=|A||B||C|\).</p>
+      </div>
+
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu — Sayma kalıpları</div>
+        <p>• “Her eleman var/yok” → alt küme sayısı \(2^n\). &nbsp; • “n'den r tanesini seç” → kombinasyon \(\binom{n}{r}\).</p>
+        <p>• “En az bir …” → <b>tümleyen</b> say: (toplam) − (hiç içermeyen). &nbsp; • “Her makine tam bir gateway'e” → fonksiyon sayısı \(k^n\) (\(k\) hedef, \(n\) kaynak).</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Mikroservis konfigürasyonları (Power Set)</div>
+        <div class="ob">
+          <p>5 opsiyonel servis \(\{Auth, Logging, Monitoring, Caching, LoadBalancing\}\), her biri açık/kapalı. (1) Toplam konfigürasyon? (2) En az bir servis açık? (3) Hem Monitoring hem Logging açık?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">(1) Her konfigürasyon = bir alt küme ⇒ \(2^5=32\).</div>
+            <div class="step">(2) Boş küme (hiç servis) hariç ⇒ \(32-1=31\).</div>
+            <div class="step">(3) Monitoring & Logging sabit; kalan 3 serbest ⇒ \(2^3=8\).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Özellik seçimi (Power Set + Kombinasyon + Tümleyen)</div>
+        <div class="ob">
+          <p>6 özellik var. (1) Toplam alt küme? (2) Tam 3 özellik kullanan model? (3) İki kritik özellikten (location, device_type) <b>en az birini</b> içeren?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">(1) \(2^6=64\).</div>
+            <div class="step">(2) \(\binom{6}{3}=\dfrac{6!}{3!\,3!}=20\).</div>
+            <div class="step">(3) Tümleyen: ikisini de içermeyenler = kalan 4 özellikten alt kümeler = \(2^4=16\). ⇒ En az biri = \(64-16=48\).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 3</span> Makine–Gateway (Kartezyen + Fonksiyon Sayısı)</div>
+        <div class="ob">
+          <p>5 makine \(M\), 3 gateway \(G\). (1) \(M\times G\) kaç eleman? (2) Bir uyumsuz çift \((M_5,G_2)\) çıkarılırsa? (3) Her makine <b>tam bir</b> gateway'e atanırsa kaç atama (fonksiyon) vardır?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">(1) \(|M\times G|=5\times3=15\) olası bağlantı.</div>
+            <div class="step">(2) \(15-1=14\) geçerli bağlantı.</div>
+            <div class="step">(3) Her makine 3 seçenek, 5 makine bağımsız ⇒ \(3^5=243\) atama fonksiyonu.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>4 sensör bağımsız arızalanabiliyor. Kaç farklı <b>arıza konfigürasyonu</b> vardır?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">8</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">16</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">4</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">24</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Her sensör arızalı/değil ⇒ alt küme sayısı \(|P(S)|=2^4=16\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>\(|A|=6\). \(|P(A)|=?\)</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">12</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">36</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">64</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">720</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(|P(A)|=2^n=2^6=64\). (Çeldirici 720=6!, 36=6².)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>\(|F|=6\) özellikten <b>tam 3 tanesini</b> içeren kaç model (alt küme) vardır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">18</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">20</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">120</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">8</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(\binom{6}{3}=\frac{6\cdot5\cdot4}{3\cdot2\cdot1}=20\). (120 = sıralı seçim 6·5·4, yani permütasyon.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>\(|F|=6\); iki kritik özellikten <b>en az birini</b> içeren alt küme sayısı?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">16</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">32</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">48</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">62</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Tümleyen yöntemi: toplam \(2^6=64\), ikisini de içermeyen \(2^4=16\) ⇒ \(64-16=48\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>5 makine, her biri 3 gateway'den <b>tam birine</b> atanacak. Kaç farklı atama vardır?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">15</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">125</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">243</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">8</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Fonksiyon sayısı \(=|G|^{|M|}=3^5=243\). (Dikkat: \(5^3=125\) değil — taban hedef kümedir.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>\(|W|=4,\ |R|=3,\ |T|=2\). \(|W\times R\times T|=?\)</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">9</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">24</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">12</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">29</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\(4\times3\times2=24\) sıralı üçlü (test senaryosu).</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>4 nodlu bir kümede sistem durumları, arızalı node'ların alt kümesidir. (a) Toplam durum? (b) “Kritik” (≥3 node arızalı) durum sayısı?</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">(a) \(|P(N)|=2^4=16\) durum.</div>
+          <div class="step">(b) 3 arızalı: \(\binom{4}{3}=4\); 4 arızalı: \(\binom{4}{4}=1\) ⇒ toplam \(4+1=5\) kritik durum.</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>\(U=\{Alice,Bob,Charlie\}\), \(R=\{Server,Database\}\). \(U\times R\)'yi yaz ve eleman sayısını ver. Bu küme neyi temsil eder?</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">\(U\times R=\{(Alice,Server),(Alice,Database),(Bob,Server),(Bob,Database),(Charlie,Server),(Charlie,Database)\}\)</div>
+          <div class="step">\(|U\times R|=3\times2=6\). Bu, <b>tüm olası erişim denemelerini</b> (kullanıcı–kaynak çiftleri) temsil eder.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 10 — RELATIONS ============ -->
+  <section class="topic" id="t8" data-nav="10 · Bağıntılar">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 10</span>
+      <h2>Bağıntıların Özellikleri <span class="en">(Properties of Relations)</span></h2>
+      <span class="ch">Bölüm 8</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+      <div class="defbox"><span class="lbl">Bağıntı (Relation)</span>
+        <p style="margin:4px 0">A'dan B'ye bir <span class="term">binary relation</span> R, \(A\times B\)'nin herhangi bir alt kümesidir: \(R\subseteq A\times B\). \(A=B\) ise “A üzerinde bağıntı” denir. \((a,b)\in R\) yerine \(aRb\) yazılır.</p>
+      </div>
+      <p>Gösterim biçimleri: <b>roster</b> (çiftleri listele), <b>set-builder</b> (kuralla), <b>matris</b> \(m_{ij}=1\) eğer \((a_i,a_j)\in R\) yoksa 0, ve <b>yönlü graf</b> (digraph).</p>
+
+      <h4 class="sub">Temel Özellikler — kesin tanımlarla</h4>
+      <table class="t">
+        <tr><th>Özellik</th><th>Tanım (tüm a,b için)</th><th>Sezgi</th></tr>
+        <tr><td>Yansıyan (Reflexive)</td><td>\((a,a)\in R\) — her eleman kendisiyle ilişkili</td><td>Her node kendine erişir</td></tr>
+        <tr><td>Yansımayan (Irreflexive)</td><td>\((a,a)\notin R\) — hiçbiri kendisiyle değil</td><td>Kesin öncelik (strict)</td></tr>
+        <tr><td>Simetrik (Symmetric)</td><td>\(aRb \Rightarrow bRa\)</td><td>Karşılıklı / iki yönlü</td></tr>
+        <tr><td>Asimetrik (Asymmetric)</td><td>\(aRb \Rightarrow (b,a)\notin R\)</td><td>“Kesinlikle küçüktür”</td></tr>
+        <tr><td>Ters-simetrik (Antisymmetric)</td><td>\(aRb \land bRa \Rightarrow a=b\)</td><td>Farklı ikili çift yönlü olamaz</td></tr>
+        <tr><td>Geçişli (Transitive)</td><td>\(aRb \land bRc \Rightarrow aRc\)</td><td>Zincirleme taşır</td></tr>
+      </table>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu — En sevdiğim çeldirici</div>
+        <p>① <b>Asimetrik ≠ Ters-simetrik!</b> Asimetrik, \((a,a)\) çiftine bile izin vermez (⇒ her asimetrik bağıntı irreflexive'dir). Ters-simetrik ise \((a,a)\)'ya izin verir; sadece <b>farklı</b> elemanların karşılıklı olmasını yasaklar.</p>
+        <p>② Ters-simetrik “simetrik değil” demek değildir. \(\le\) bağıntısı ters-simetriktir ama hem \((a,a)\) hem refleksiftir.</p>
+      </div>
+
+      <h4 class="sub">Birleşik Tipler — EZBERLE</h4>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Denklik (Equivalence)</span><p style="margin:4px 0"><b>Reflexive + Symmetric + Transitive</b>. Kümeyi <b>denklik sınıflarına</b> böler. Örn: “aynı kalan mod n”, “aynı arıza sınıfı”.</p></div>
+        <div class="defbox"><span class="lbl">Kısmi Sıralama (Partial Order)</span><p style="margin:4px 0"><b>Reflexive + Antisymmetric + Transitive</b>. \((A,R)\) bir <b>poset</b>'tir. Örn: \(\subseteq\), bölünebilirlik, \(\le\).</p></div>
+      </div>
+      <div class="defbox"><span class="lbl">Tam Sıralama (Total Order)</span><p style="margin:4px 0">Kısmi sıralama <b>+ karşılaştırılabilirlik (comparability):</b> her a,b için \(aRb\) veya \(bRa\). Yani <b>her ikili kıyaslanabilir</b>. Örn: sayılarda \(\le\) tam sıralamadır; alt küme \(\subseteq\) <b>tam değildir</b> (\(\{1\}\) ve \(\{2\}\) kıyaslanamaz).</p></div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Bölünebilirlik ters-simetrik mi? \(A=\{1,2,4,8\}\), \(aRb \Leftrightarrow a\mid b\)</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">\(aRb\) ve \(bRa\) ⇒ \(a\mid b\) ve \(b\mid a\). Pozitif tam sayılarda bu ancak \(a=b\) ise olur.</div>
+            <div class="step">Çift yönlü çiftler yalnızca \((1,1),(2,2),(4,4),(8,8)\) — hepsinde \(a=b\).</div>
+            <div class="step"><b>Sonuç:</b> R <b>ters-simetriktir (antisymmetric)</b>. (Ayrıca reflexive ve transitive ⇒ partial order.)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> \(A=\{2,5,8,10\}\), \(aRb\Leftrightarrow a\le b\): tam sıralama mı?</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>Reflexive:</b> \(a\le a\) ✓ &nbsp; <b>Antisymmetric:</b> \(a\le b \land b\le a \Rightarrow a=b\) ✓</div>
+            <div class="step"><b>Transitive:</b> \(a\le b \land b\le c \Rightarrow a\le c\) ✓ ⇒ partial order.</div>
+            <div class="step"><b>Comparability:</b> Herhangi iki sayıdan biri diğerinden küçük-eşit ✓ ⇒ <b>Tam sıralama (total order).</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 3</span> \(A=\{\{1\},\{2\}\}\), \(XRY\Leftrightarrow X\subseteq Y\): tam sıralama mı?</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">Reflexive ✓, Antisymmetric ✓, Transitive ✓ ⇒ partial order.</div>
+            <div class="step"><b>Comparability?</b> \(\{1\}\subseteq\{2\}\)? Hayır. \(\{2\}\subseteq\{1\}\)? Hayır. İki eleman <b>kıyaslanamaz</b>.</div>
+            <div class="step"><b>Sonuç:</b> Tam sıralama <b>değildir</b>; yalnızca kısmi sıralamadır.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Bir denklik bağıntısı (equivalence relation) hangi üç özelliği <b>birlikte</b> sağlar?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Reflexive, Antisymmetric, Transitive</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Reflexive, Symmetric, Transitive</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Irreflexive, Symmetric, Transitive</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Symmetric, Asymmetric, Reflexive</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Equivalence = Reflexive + Symmetric + Transitive. (A = partial order tanımıdır.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>\(R=\{(v_1,v_1),(v_2,v_2),(v_3,v_3),(v_4,v_4)\}\), küme \(V=\{v_1,\dots,v_5\}\). R reflexive mi?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Evet</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Hayır — \((v_5,v_5)\) eksik</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Hayır — simetrik değil</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Belirsiz</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Reflexive olması için <b>her</b> elemanın self-pair'i gerekir. \(v_5\) için \((v_5,v_5)\) yok ⇒ reflexive değil.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>“Her <b>asimetrik (asymmetric)</b> bağıntı aynı zamanda …dır.” Boşluğu doldur.</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">irreflexive (yansımayan)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">reflexive</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">symmetric</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">equivalence</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\((a,a)\in R\) olsaydı asimetri \((a,a)\notin R\) gerektirir — çelişki. Demek ki hiçbir self-pair olamaz ⇒ <b>irreflexive</b>.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>\(A=\{1,2,4,8\}\) üzerinde “böler” bağıntısı (\(a\mid b\)) hangisidir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Denklik bağıntısı</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Kısmi sıralama (partial order)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Simetrik bağıntı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Hiçbiri</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Bölünebilirlik reflexive + antisymmetric + transitive ⇒ <b>partial order</b>. Simetrik değildir (2|4 ama 4∤2).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>Alt küme bağıntısı \(\subseteq\), \(\{\{1\},\{2\}\}\) üzerinde neden <b>tam sıralama değildir</b>?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Geçişli değildir</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Reflexive değildir</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\{1\}\) ve \(\{2\}\) karşılaştırılamaz (comparability yok)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Antisymmetric değildir</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Partial order'dır ama \(\{1\}\not\subseteq\{2\}\) ve \(\{2\}\not\subseteq\{1\}\) ⇒ comparability başarısız ⇒ total order değil.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>\(R=\{(c_1,c_2),(c_2,c_1),(c_2,c_4),(c_4,c_2),(c_3,c_3)\}\) bağıntısı simetrik midir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">Evet — her \((x,y)\) için \((y,x)\) de var</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Hayır — \((c_3,c_3)\) tek yönlü</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Hayır — \((c_2,c_4)\) var ama \((c_4,c_2)\) yok</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Belirsiz</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>\((c_1,c_2)\&(c_2,c_1)\) ✓, \((c_2,c_4)\&(c_4,c_2)\) ✓, \((c_3,c_3)\) zaten kendisiyle ✓ ⇒ <b>simetrik</b>.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>“Mesafe eşitliği” bağıntısı: \(xRy \Leftrightarrow d(x,\text{base})=d(y,\text{base})\). Bunun bir <b>denklik bağıntısı</b> olduğunu üç özelliği kontrol ederek göster.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step"><b>Reflexive:</b> \(d(x,base)=d(x,base)\) ✓ (eşitlik kendine).</div>
+          <div class="step"><b>Symmetric:</b> \(d(x)=d(y)\Rightarrow d(y)=d(x)\) ✓ (eşitlik simetrik).</div>
+          <div class="step"><b>Transitive:</b> \(d(x)=d(y)\land d(y)=d(z)\Rightarrow d(x)=d(z)\) ✓ ⇒ <b>denklik bağıntısı</b>. ∎</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>Partial order ile total order arasındaki tek farkı bir örnekle açıkla.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">İkisi de reflexive + antisymmetric + transitive. Fark: total order ek olarak <b>comparability</b> ister (her ikili kıyaslanabilir).</div>
+          <div class="step">Örnek: Sayılarda \(\le\) total'dir (her iki sayı kıyaslanır). Kümelerde \(\subseteq\) sadece partial'dır: \(\{1\}\) ve \(\{2\}\) kıyaslanamaz.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 11 — GRAPHS 1 ============ -->
+  <section class="topic" id="t9" data-nav="11 · Graflar-1">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 11</span>
+      <h2>Graf Teorisi-1: Derece & Yürüyüşler <span class="en">(Graphs & Trees-1)</span></h2>
+      <span class="ch">Bölüm 9</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+      <div class="defbox"><span class="lbl">Graf (Graph)</span>
+        <p style="margin:4px 0">\(G=(V,E)\): \(V\)=düğümler/köşeler (vertices/nodes), \(E\)=kenarlar (edges). Düğümler nesneleri (router, sensör, görev), kenarlar ilişkileri (bağlantı, bağımlılık) temsil eder.</p>
+        <p style="margin:4px 0">Yönsüz (undirected) kenar: \(\{u,v\}\). Yönlü (directed) kenar: \((u,v)\).</p>
+      </div>
+
+      <h4 class="sub">Komşuluk & Derece (Adjacency & Degree)</h4>
+      <ul class="clean">
+        <li>İki düğüm bir kenarla bağlıysa <b>komşudur (adjacent)</b>.</li>
+        <li><b>Yönsüz:</b> \(\deg(v)\) = v'ye değen kenar sayısı.</li>
+        <li><b>Yönlü:</b> <b>in-degree</b> (gelen oklar) ve <b>out-degree</b> (giden oklar).</li>
+      </ul>
+      <div class="defbox"><span class="lbl">El Sıkışma Teoremi (Handshaking Lemma)</span>
+        <p style="margin:4px 0">Her sonlu yönsüz graf için: \(\displaystyle\sum_{v\in V}\deg(v) = 2|E|\). Derecelerin toplamı kenar sayısının iki katıdır (her kenar iki uca da sayılır).</p>
+        <p style="margin:4px 0">Sonuç: derece toplamı <b>daima çifttir</b>; tek dereceli düğüm sayısı çifttir.</p>
+      </div>
+
+      <h4 class="sub">Yürüyüş–İz–Yol–Döngü (Walk · Trail · Path · Cycle) — SINAVIN GÖZDESİ</h4>
+      <table class="t">
+        <tr><th>Kavram</th><th>Düğüm tekrarı?</th><th>Kenar tekrarı?</th><th>Kapalı mı?</th></tr>
+        <tr><td><b>Walk</b> (yürüyüş)</td><td>Serbest ✅</td><td>Serbest ✅</td><td>Açık/kapalı</td></tr>
+        <tr><td><b>Trail</b> (iz)</td><td>Olabilir ✅</td><td><b>Yasak ❌</b></td><td>Açık/kapalı</td></tr>
+        <tr><td><b>Path</b> (yol)</td><td><b>Yasak ❌</b></td><td>Yasak ❌</td><td>Genelde açık</td></tr>
+        <tr><td><b>Cycle</b> (döngü)</td><td>Yasak (ilk=son hariç)</td><td>Yasak ❌</td><td><b>Kapalı ✅</b></td></tr>
+      </table>
+      <p>Kapsama: <b>Path ⊂ Trail ⊂ Walk.</b> Cycle = kapalı bir path (başla-bitiş aynı, başka düğüm tekrar etmez).</p>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu</div>
+        <p>Bir diziyi sınıflarken <b>yukarıdan aşağıya kontrol et:</b> Kenar tekrarı var mı? Varsa sadece <b>walk</b>. Yoksa trail. Düğüm de tekrar etmiyorsa <b>path</b>. İlk=son ve başka tekrar yoksa <b>cycle</b>. Path daima trail ve walk'tur; tersi değil!</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Derece + Handshaking doğrulaması</div>
+        <div class="ob">
+          <p>Sensör ağı kenarları: \(\{S_1S_2,S_1S_3,S_1S_4,S_2S_3,S_2S_5,S_3S_4,S_3S_6,S_4S_6,S_5S_6\}\) (9 kenar). Dereceler ve handshaking?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">\(\deg(S_1)=3,\ \deg(S_2)=3,\ \deg(S_3)=4,\ \deg(S_4)=3,\ \deg(S_5)=2,\ \deg(S_6)=3\).</div>
+            <div class="step">En bağlı düğüm: \(S_3\) (derece 4) — kritik trafik noktası.</div>
+            <div class="step">Toplam derece \(=3+3+4+3+2+3=18 = 2\times9 = 2|E|\). ✓ Handshaking doğrulandı.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Dizi sınıflandırma — Walk/Trail/Path/Cycle</div>
+        <div class="ob">
+          <p>Bir grafta şu diziler için sınıflandır: ① \(A\!-\!B\!-\!C\!-\!B\!-\!D\) &nbsp; ② \(A\!-\!C\!-\!D\!-\!B\) &nbsp; ③ \(B\!-\!C\!-\!D\!-\!B\)</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">① B–C kenarı tekrar ediyor ⇒ sadece <b>walk</b> (trail değil, path değil).</div>
+            <div class="step">② Hiçbir düğüm/kenar tekrarı yok, açık ⇒ <b>walk + trail + path</b> (cycle değil).</div>
+            <div class="step">③ Başla=bitiş B, kenar tekrarı yok ⇒ <b>cycle</b> (ve trail). Açık path değildir.</div>
+            <div class="step">→ Hem istasyon hem koridor tekrarından kaçınan rota = <b>path</b> (②). Kapalı denetim turu = <b>cycle</b> (③).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Handshaking Lemma neyi söyler?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\sum \deg(v) = |E|\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\sum \deg(v) = 2|E|\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\sum \deg(v) = |V|\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\sum \deg(v) = |V|+|E|\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Her kenar iki düğümün derecesine katkı verir ⇒ derece toplamı \(=2|E|\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>Bir grafın derece dizisi \(3,3,4,3,2,3\). Kaç kenarı vardır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">18</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">9</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">6</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">12</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Toplam derece \(=18\). \(|E| = 18/2 = 9\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>\(A\!-\!B\!-\!C\!-\!B\!-\!D\) dizisi (B–C kenarı tekrarlı) nedir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">Sadece walk</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Trail</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Path</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Cycle</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Bir kenar tekrarlandığı için trail bile olamaz ⇒ yalnızca <b>walk</b>.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>Hangi yapıda <b>hiçbir düğüm tekrar etmez</b> (en kısıtlı, açık)?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Walk</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Trail</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">Path</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Multigraph</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div><b>Path</b>: düğüm tekrarı yok (otomatik olarak kenar tekrarı da yok). En kısıtlı yürüyüş türü.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>Yönlü grafta <b>kaynak (source)</b> düğümün özelliği nedir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">in-degree = 0</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">out-degree = 0</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">derece = en yüksek</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">in = out</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Kaynak: gelen kenarı yok ⇒ \(\deg^-(v)=0\). Sink (yutak) ise \(\deg^+(v)=0\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>\(B\!-\!C\!-\!D\!-\!B\) dizisi (kenar tekrarı yok, B'de başlayıp B'de bitiyor) nedir?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Açık path</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Cycle (ve aynı zamanda trail)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Sadece walk</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Hiçbiri</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>İlk=son düğüm (B), arada tekrar yok, kenar tekrarı yok ⇒ <b>cycle</b>. Kenar tekrarı olmadığından trail de sayılır; ama açık path değildir.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>Yönlü bir veri akışında dereceler: \(\deg^-\) toplamı 7, \(\deg^+\) toplamı 7. Bu neyi doğrular ve kaç yönlü kenar vardır?</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Yönlü grafta \(\sum\deg^-(v)=\sum\deg^+(v)=|E|\). Her kenarın tam bir başı, bir kuyruğu var.</div>
+          <div class="step">İkisi de 7 ⇒ \(|E|=7\) yönlü kenar. Tutarlı. ✓</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>“Kenarları tekrar etmeden ama düğüm tekrarına izin vererek” bir test rotası isteniyor. Hangi yapı gerekir? Neden path değil?</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Gereken yapı: <b>trail</b> (iz). Tanımı: kenar tekrarı yasak, düğüm tekrarı serbest.</div>
+          <div class="step">Path değil çünkü path düğüm tekrarına da izin vermez — daha kısıtlıdır. Burada düğüm tekrarı kabul ediliyor.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 12 — GRAPHS 2 ============ -->
+  <section class="topic" id="t10" data-nav="12 · Graflar-2">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 12</span>
+      <h2>Graf Teorisi-2: Altgraf, Ağırlık & Bağlantı <span class="en">(Graphs & Trees-2)</span></h2>
+      <span class="ch">Bölüm 9</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Geniş Özet</h3>
+
+      <h4 class="sub">Altgraf vs İndüklenmiş Altgraf (Subgraph vs Induced Subgraph)</h4>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Subgraph</span><p style="margin:4px 0">\(H=(V_H,E_H)\), \(V_H\subseteq V\) ve \(E_H\subseteq E\). “Bazı düğümleri ve <b>istediğim bazı</b> kenarları seçerim.” Kenar atabilirsin.</p></div>
+        <div class="defbox"><span class="lbl">Induced Subgraph \(G[V']\)</span><p style="margin:4px 0">Sadece düğümleri seçersin; o düğümler arasındaki \(G\)'deki <b>TÜM kenarlar</b> otomatik gelir. Kenar atamazsın.</p></div>
+      </div>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu</div>
+        <p>Bir H, induced mı diye sınamak için: seçilen düğümler arasında <b>orijinal grafta var olup H'de eksik bir kenar</b> ara. Bir tane bile bulursan H <b>induced değildir</b> (ama yine de subgraph olabilir).</p>
+      </div>
+
+      <h4 class="sub">Ağırlıklı Graf (Weighted Graph)</h4>
+      <p>\(G=(V,E,w)\); \(w(e)\) = maliyet/mesafe/zaman/kapasite. Yönlü ağırlıklıda \(w(A,B)\) ile \(w(B,A)\) farklı olabilir veya \(B\!\to\!A\) hiç olmayabilir. Bir rotanın toplam maliyeti = kenar ağırlıkları toplamı.</p>
+
+      <h4 class="sub">Bağlantı (Connectedness) vs Bağlantılılık (Connectivity)</h4>
+      <ul class="clean">
+        <li><b>Connectedness:</b> evet/hayır — graf bağlı mı? (her ikili arasında yol var mı?)</li>
+        <li><b>Connectivity:</b> <i>ne kadar</i> güçlü bağlı? (kaç düğüm/kenar çıkarınca kopar?)</li>
+      </ul>
+      <table class="t">
+        <tr><th>Kavram</th><th>Tanım</th></tr>
+        <tr><td>Connected component</td><td>Maksimal bağlı parça</td></tr>
+        <tr><td>Cut vertex (articulation point)</td><td>Çıkarılınca bileşen sayısını artıran <b>düğüm</b></td></tr>
+        <tr><td>Bridge (köprü)</td><td>Çıkarılınca bileşen sayısını artıran <b>kenar</b></td></tr>
+        <tr><td>Vertex connectivity \(\kappa(G)\)</td><td>Grafı koparmak için silinmesi gereken <b>min düğüm</b> sayısı</td></tr>
+        <tr><td>Edge connectivity \(\lambda(G)\)</td><td>Grafı koparmak için silinmesi gereken <b>min kenar</b> sayısı</td></tr>
+      </table>
+      <p><b>İlişki:</b> \(\kappa(G)=1\) ⟺ cut vertex var. \(\lambda(G)=1\) ⟺ bridge var.</p>
+
+      <h4 class="sub">Yönlü Graflarda Bağlantı</h4>
+      <div class="defbox">
+        <p style="margin:4px 0"><b>Strongly connected:</b> her u,v için \(u\!\to\!v\) <b>ve</b> \(v\!\to\!u\) yönlü yol var.</p>
+        <p style="margin:4px 0"><b>Weakly connected:</b> yönler yok sayılınca bağlı olur.</p>
+        <p style="margin:4px 0"><b>SCC (Strongly Connected Component):</b> içinde herkesin herkese yönlü ulaşabildiği maksimal düğüm kümesi.</p>
+        <p style="margin:4px 0">Kaynak/yutak (source/sink) varsa graf genelde strongly connected <u>değildir</u>.</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> Subgraph mı, induced mı?</div>
+        <div class="ob">
+          <p>\(G\): \(V=\{a,b,c,d,e,f\}\), \(E=\{ab,ac,bc,bd,ce,de,ef\}\). \(H\): \(V_H=\{a,b,c,d\}\), \(E_H=\{ab,ac,bd\}\). H subgraph mı? Induced mı?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>Subgraph?</b> \(V_H\subseteq V\) ✓ ve \(\{ab,ac,bd\}\subseteq E\) ✓ ⇒ <b>Evet, subgraph.</b></div>
+            <div class="step"><b>Induced?</b> \(\{a,b,c,d\}\) arasındaki tüm G-kenarları: \(ab,ac,bc,bd\). Ama H'de \(bc\) <b>eksik</b>.</div>
+            <div class="step">⇒ H induced <b>değildir</b> (sadece subgraph). \(G[\{a,b,c,d\}]\) olsaydı \(bc\)'yi de içermeliydi.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Ağırlıklı yönlü graf — Drone rota maliyeti</div>
+        <div class="ob">
+          <p>Yönlü kenarlar (batarya %): \(P\!\to\!R=2,\ R\!\to\!S=4,\ S\!\to\!U=2,\ U\!\to\!T=2\). Rota \(P\to R\to S\to U\to T\) geçerli mi, toplam maliyet?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">Her yönlü kenar mevcut: \(P\!\to\!R,R\!\to\!S,S\!\to\!U,U\!\to\!T\) ✓ ⇒ <b>geçerli rota.</b></div>
+            <div class="step">Toplam batarya \(=2+4+2+2=\mathbf{10\%}\).</div>
+            <div class="step">Not: Yönlü grafta \(T\!\to\!U\) ≠ \(U\!\to\!T\); ters yön ayrı kontrol edilmeli.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Bir <b>induced subgraph</b> \(G[V']\) hangi kuralla oluşur?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Düğümleri seç, istediğin kenarları at</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Düğümleri seç, aralarındaki TÜM kenarları al</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Tüm düğümleri al, bazı kenarları çıkar</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Sadece kenarları seç</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Induced subgraph yalnızca düğüm seçimiyle belirlenir; o düğümler arası <b>her kenar</b> dahil edilir.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>Çıkarıldığında bağlı bileşen sayısını artıran <b>kenara</b> ne denir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Cut vertex</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Bridge (köprü)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Loop</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Source</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Köprü = kritik <b>kenar</b>. Kritik <b>düğüm</b> ise cut vertex (articulation point).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>Bir yönlü graf <b>strongly connected</b> ise ne doğrudur?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">En az bir source vardır</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Her düğüm her düğüme yönlü yolla erişir</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Yönler yok sayılınca bağlıdır ama tersi olmaz</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Mutlaka bir sink içerir</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Strongly connected: her u→v ve v→u yönlü yol var. Source/sink içermez (içerirse strongly connected olamaz). Ayrıca her strongly connected graf weakly connected'tır.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>\(\lambda(G)=1\) ne anlama gelir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Bir cut vertex vardır</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Bir bridge vardır</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Graf tam (complete) bağlıdır</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Graf yönlüdür</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Edge connectivity 1 ⇒ tek bir kenar silinmesi grafı koparır ⇒ o kenar bir <b>bridge</b>tir. (\(\kappa=1\) ise cut vertex.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>\(A\!\to\!B\!\to\!C\) yönlü grafı için doğru olan?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Strongly connected</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Weakly connected ama strongly değil (C, A'ya erişemez)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Not weakly connected</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">İki bileşeni vardır</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>C'den A'ya yönlü yol yok ⇒ strongly değil. Yönler yok sayılınca \(A-B-C\) bağlı ⇒ <b>weakly connected</b>.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>\(G[S]\), \(S=\{b,c,d,e\}\) için \(E=\{ab,ac,bc,bd,ce,de,ef\}\) grafından induced altgrafı bul.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">İki ucu da S içinde olan kenarları seç: \(bc\) ✓, \(bd\) ✓, \(ce\) ✓, \(de\) ✓.</div>
+          <div class="step">\(ab,ac\) (a∉S), \(ef\) (f∉S) dışarıda kalır.</div>
+          <div class="step">\(G[S]=(\{b,c,d,e\},\{bc,bd,ce,de\})\).</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>Yönlü graf \(T\!\to\!U\!\to\!S\!\to\!P\) rotası soruluyor ama grafta yalnızca \(U\!\to\!T\), \(S\!\to\!U\), \(P\!\to\!S\) kenarları var. Rota geçerli mi? Açıkla.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">İlk adım \(T\!\to\!U\): grafta sadece \(U\!\to\!T\) var, ters yön yok ⇒ <b>geçersiz</b> daha ilk adımda.</div>
+          <div class="step">Yönlü grafta \(X\!\to\!Y\) ile \(Y\!\to\!X\) <b>aynı değildir</b>; her kenarın yönü tek tek kontrol edilmeli.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HAFTA 13 — GRAPH APPLICATIONS ============ -->
+  <section class="topic" id="t11" data-nav="13 · Graf Uygulamaları">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 13</span>
+      <h2>Graf Teorisi Uygulamaları <span class="en">(Connectivity Problems)</span></h2>
+      <span class="ch">Uygulama</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <h3 class="blk">📖 Hızlı Hatırlatma</h3>
+      <p class="lead">Bu hafta tamamen <b>bağlantı (connectivity)</b> problemleri: köprü, kesim düğümü, \(\kappa(G)\), \(\lambda(G)\), SCC ve <b>kondensasyon (condensation)</b> grafı. Aşağıdaki çözümlü örnekler doğrudan sınav formatındadır.</p>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Pratik Kuralları</div>
+        <p>• Bir <b>çevrim (cycle) içindeki</b> kenar asla köprü değildir (alternatif yol var).</p>
+        <p>• \(C_n\) (n-çevrimi) için daima \(\kappa=\lambda=2\); köprü/kesim düğümü <b>yok</b>.</p>
+        <p>• \(K_n\) (tam graf) için \(\kappa=\lambda=n-1\); içindeki hiçbir kenar köprü değil.</p>
+        <p>• İki bloğu <b>tek bir ortak düğümle</b> birleştiren grafta o düğüm daima <b>cut vertex</b>'tir (\(\kappa=1\)).</p>
+      </div>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> İki üçgen + köprü: \(E=\{AB,AC,BC,CD,DE,EF,FG,EG\}\)</div>
+        <div class="ob">
+          <p>Yapı: Üçgen ABC — D — Üçgen EFG. Bağlı mı? Köprüler? Kesim düğümleri? D çıkarılınca?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>Bağlı mı?</b> Evet, her düğüm her düğüme erişir.</div>
+            <div class="step"><b>Köprüler:</b> AB,AC,BC üçgen içinde (köprü değil); EF,FG,EG üçgen içinde (köprü değil). \(CD\) ⇒ {A,B,C}'yi ayırır = köprü. \(DE\) ⇒ {A,B,C,D}'yi {E,F,G}'den ayırır = köprü. <b>Köprüler: CD ve DE.</b></div>
+            <div class="step"><b>Kesim düğümleri:</b> C (A,B'yi koparır), D (iki üçgeni ayırır), E (F,G'yi koparır). <b>Cut vertices: C, D, E.</b></div>
+            <div class="step"><b>D çıkarılınca:</b> {A,B,C} ve {E,F,G} ⇒ <b>2 bağlı bileşen.</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> 6-Çevrimi \(C_6\): \(\kappa(G),\ \lambda(G)\), köprü/kesim?</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>\(\kappa(G)\):</b> Bir düğüm silinince yol (path) kalır → bağlı. İki uygun düğüm (örn. 1 ve 4) silinince kopar ⇒ \(\kappa=2\).</div>
+            <div class="step"><b>\(\lambda(G)\):</b> Bir kenar silinince path kalır → bağlı. İki kenar silinince kopar ⇒ \(\lambda=2\).</div>
+            <div class="step"><b>Köprü/kesim düğümü yok</b> — tek silme grafı koparmıyor. (Çevrimlerin tipik özelliği.)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 3</span> İki \(K_4\) ortak bir x düğümünü paylaşıyor</div>
+        <div class="ob">
+          <p>Birinci \(K_4\): \(\{x,a,b,c\}\), ikinci \(K_4\): \(\{x,d,e,f\}\). Bağlı mı? x cut vertex mi? Köprü? \(\kappa,\lambda\)?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>Bağlı:</b> Evet, iki taraf x üzerinden birbirine ulaşır.</div>
+            <div class="step"><b>x cut vertex mi?</b> x silinince {a,b,c} ve {d,e,f} ayrılır ⇒ <b>Evet</b>, x kesim düğümü.</div>
+            <div class="step"><b>Köprü?</b> Her kenar bir \(K_4\) içinde; \(K_4\)'te bol alternatif yol var ⇒ <b>köprü yok.</b></div>
+            <div class="step"><b>\(\kappa(G)=1\)</b> (sadece x'i silmek yeter). <b>\(\lambda(G)=3\)</b>: bir köşeyi (örn. a, derecesi 3) izole etmek için 3 kenar gerekir; daha azı koparmaz.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 4</span> SCC & Kondensasyon — \(1\!\to\!2\!\to\!3\!\to\!1,\ 3\!\to\!4,\ 4\!\to\!5\!\to\!4,\ 6\!\to\!5,\ 6\!\to\!7\)</div>
+        <div class="ob">
+          <p>Güçlü bağlı mı? SCC'ler? Kaynak/yutak? Kondensasyon grafı?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">\(1\!\to\!2\!\to\!3\!\to\!1\) çevrim ⇒ {1,2,3} bir SCC. \(4\!\to\!5\!\to\!4\) ⇒ {4,5} bir SCC. 6 ve 7 tek başına.</div>
+            <div class="step"><b>SCC'ler:</b> \(\{1,2,3\},\{4,5\},\{6\},\{7\}\). 6'ya gelen kenar yok ⇒ <b>kaynak (source) = 6</b>; 7'den çıkan yok ⇒ <b>yutak (sink) = 7</b>.</div>
+            <div class="step"><b>Strongly connected değil</b> (örn. 6'ya kimse erişemez). Yönler yok sayılırsa hepsi bağlı ⇒ <b>weakly connected.</b></div>
+            <div class="step"><b>Kondensasyon:</b> A={1,2,3}, B={4,5}, C={6}, D={7}. Kenarlar: A→B (3→4), C→B (6→5), C→D (6→7). Kaynak bileşenler: A ve C; yutak bileşenler: B ve D.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Bir çevrim (cycle) içinde yer alan kenar hakkında ne söylenir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Her zaman bir köprüdür</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Asla köprü değildir (alternatif yol var)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Her zaman bir cut vertex'tir</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Grafı yönlü yapar</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Çevrim, her kenar için alternatif bir yol sunar; o kenarı silmek koparmaz ⇒ köprü olamaz.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>\(C_6\) (6-çevrimi) için \(\kappa(G)\) ve \(\lambda(G)\) nedir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(\kappa=1,\ \lambda=1\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(\kappa=2,\ \lambda=2\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(\kappa=2,\ \lambda=3\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(\kappa=6,\ \lambda=6\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Çevrimde tek silme koparmaz, iki silme koparır ⇒ ikisi de 2. Köprü/kesim düğümü yoktur.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>İki blok tek bir ortak düğüm x ile birleşiyorsa, x nedir ve \(\kappa(G)=?\)</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">x bir cut vertex; \(\kappa(G)=1\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">x bir bridge; \(\kappa(G)=2\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">x bir source; \(\kappa(G)=0\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">x sıradan düğüm; \(\kappa(G)=3\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>x silinince iki blok ayrılır ⇒ x cut vertex, tek düğüm yeterli ⇒ \(\kappa(G)=1\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>Yönlü grafta \(1\!\to\!2\!\to\!3\!\to\!1\) ve \(3\!\to\!4,\ 4\!\to\!5\!\to\!4\). SCC'ler hangileridir?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Tek SCC: {1,2,3,4,5}</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">{1,2,3} ve {4,5}</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">{1,2} ve {3,4,5}</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Her düğüm ayrı SCC</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>{1,2,3} kendi içinde çevrim, {4,5} kendi içinde çevrim. 3→4 var ama 4'ten {1,2,3}'e dönüş yok ⇒ ayrı SCC'ler.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>Yönlü grafta <b>kaynak (source) bileşeni</b> kondensasyon grafında neyle tanınır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">in-degree = 0 olan SCC</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">out-degree = 0 olan SCC</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">En çok düğüm içeren SCC</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Tek düğümlü SCC</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Kondensasyonda kaynak bileşen = kendisine gelen kenarı olmayan (in-degree 0) SCC. Yutak ise out-degree 0.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>Yollar: \(A\!-\!B,\ B\!-\!C,\ B\!-\!D,\ B\!-\!E\) (B merkez). B cut vertex mi? \(A\!-\!B\) köprü mü? Mühendislik anlamı?</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">B silinirse A,C,D,E birbirinden kopar (1 bileşen → 4) ⇒ <b>B cut vertex.</b></div>
+          <div class="step">\(A\!-\!B\) silinirse A izole olur ⇒ <b>A–B köprüdür.</b></div>
+          <div class="step">Anlam: B kritik kavşak, A–B kritik hat. Ağın <b>dayanıklılığı (robustness) düşük</b>; tek nokta arızası tüm yapıyı böler.</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>Yönlü ağ \(P\!\to\!Q\!\to\!R\!\to\!T\!\to\!S\!\to\!P\) çevrimini içeriyor (5 router). Strongly connected mi? R'den P'ye bir yol ver.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Çevrim tüm düğümleri (P,Q,R,S,T) içerir ⇒ herkes çevrim boyunca herkese erişir ⇒ <b>strongly connected</b> (ve weakly).</div>
+          <div class="step">R'den P'ye: \(R\!\to\!T\!\to\!S\!\to\!P\). Hiçbir router yutak/kaynak değil ⇒ dayanıklı haberleşme yapısı.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ÇIKMIŞ FINAL 2024-2025 ============ -->
+  <section class="topic" id="tf" data-nav="📝 Çıkmış Final">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk" style="background:#7a1f1f">FİNAL</span>
+      <h2>Çıkmış Final Sınavı — 2024-2025 <span class="en">(çözümlü)</span></h2>
+      <span class="ch">Haliç Ünv. · MTH331</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <div class="eli5-intro" style="background:linear-gradient(120deg,#7a1f1f,#0e3a53)">
+        <p>📄 Bu, geçen yılın <b>gerçek final sınavı</b>. 24 çoktan seçmeli + 7 açık uçlu soruyu birebir çözdüm. Her şıkka tıkla, doğru/yanlış + çözümü gör. <b>Hocanın bu yıl benzerlerini sorma ihtimali çok yüksek</b> — o yüzden mantığını kavra, ezber yapma.</p>
+      </div>
+
+      <h3 class="blk">Bölüm 1 — Çoktan Seçmeli</h3>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>P: 5+10=15, &nbsp;Q: 5·10=50, &nbsp;R=5. Akış şeması: <code class="k">P⊕Q</code> doğruysa S=R·R·R−5; değilse <code class="k">P∧Q</code> doğruysa S=R·R; değilse S=0. <b>S nedir?</b></span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">30</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">25</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">0</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">10</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>P=D (15=15), Q=D (50=50). <b>P⊕Q</b> (XOR) = D⊕D = <b>Y</b> → alt dala in. <b>P∧Q</b> = D∧D = <b>D</b> → S=R·R = 5²= <b>25</b>. (S=0 olması için P∧Q de yanlış olmalıydı.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>\(f:\mathbb{Z}\to\mathbb{Z}\), \(f(n)=2n-3\). \(f\)'nin görüntü kümesi (range) nedir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Doğal sayılar</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Tüm tam sayılar</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">Tek tam sayılar kümesi</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Çift tam sayılar kümesi</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>\(2n\) daima çift; \(2n-3\) daima <b>tek</b>. Tersine her tek sayı \(2n-3\) biçiminde yazılabilir ⇒ range = <b>tek tam sayılar</b>.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>\(f(x)=\lceil x/2\rceil\), \(g(x)=\lceil (5-2x)/3\rceil\). \((f\circ g)(5)=?\)</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">1</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">−1</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">0</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">None of these</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>İçten dışa: \(g(5)=\lceil(5-10)/3\rceil=\lceil-5/3\rceil=\lceil-1.67\rceil=-1\). Sonra \(f(-1)=\lceil-1/2\rceil=\lceil-0.5\rceil=0\). (Tavan fonksiyonu yukarı yuvarlar: −1.67 → −1.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>İçerme-Dışlama (Inclusion-Exclusion) ilkesi, iki sonlu küme A, B için hangisidir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(n(A\cap B)=n(A)+n(B)-n(A\cap B)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(n(A\cup B)=n(A)+n(B)-n(A\cup B)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(n(A\cup B)=n(A)+n(B)-n(A\cap B)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(n(A\cup B)=n(A)+n(B)+n(A\cap B)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Birleşimi sayarken kesişim iki kez sayılır, bir kez çıkarılır: \(n(A\cup B)=n(A)+n(B)-n(A\cap B)\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>Hangi kural, dizgilerden (string) \(\{1,2,3,4,5,6\}\) kümesine bir <b>fonksiyon</b> tanımlar?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Dizgideki sesli harf sayısı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Z harfinin geçme sayısı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Dizginin tersi (reverse)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">Dizgideki farklı (distinct) harf sayısı</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Fonksiyon olması için her çıktı, değer kümesi \(\{1,\dots,6\}\) içinde olmalı. 6 uzunluklu dizgide <b>farklı harf sayısı her zaman 1–6</b> arasıdır ✓. Sesli/Z sayısı <b>0</b> olabilir (kümede yok); "tersi" ise sayı değil dizgi üretir ⇒ geçersiz.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>15 matematik ve 320 bilgisayar bilimi öğrencisi var. Biri matematik, <b>diğeri</b> bilgisayar olacak şekilde 2 temsilci kaç şekilde seçilir? (Ortak alan yok.)</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">335</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">305</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">4850</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">4800</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div><b>Çarpım kuralı</b> (biri VE diğeri): \(15\times320=4800\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">7</span><span>Aynı 15 matematik ve 320 bilgisayar öğrencisi. Matematik <b>veya</b> bilgisayar olan <b>tek</b> temsilci kaç şekilde seçilir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">335</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">345</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">4800</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">5000</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div><b>Toplam kuralı</b> (biri VEYA diğeri, ortak yok): \(15+320=335\). &nbsp;(Q6 ile farkı: "ve" → çarp, "veya" → topla.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">8</span><span>1–12 numaralı 12 top, 1–4 numaralı 4 kutuya konacak (kutular boş kalabilir). Kaç farklı dağıtım vardır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(12!/4!\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(C(12,4)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(P(12,4)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">\(4^{12}\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Her top <b>bağımsız</b> olarak 4 kutudan birine gider: \(4\times4\times\dots=4^{12}\). (Toplar ayırt edilir, kutular boş kalabilir.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">9</span><span>Uzunluğu 7 olan bit dizgilerinden kaç tanesinde <b>0 sayısı 1 sayısından fazladır</b>?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(2^1+2^5+2^6+2^7\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(C(7,4)+C(7,5)+C(7,6)+C(7,7)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(C(7,4)\cdot C(7,5)\cdot C(7,6)\cdot C(7,7)\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(2\cdot2\cdot2\cdot1\cdot1\cdot1\cdot1\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>0 sayısı > 1 sayısı ⇒ 0 sayısı ≥ 4 (4,5,6 veya 7 sıfır). 0'ların yerlerini seç: \(C(7,4)+C(7,5)+C(7,6)+C(7,7)=35{+}21{+}7{+}1=64\). &nbsp;<b>İnce nokta:</b> 7 tek olduğu için eşitlik imkânsız; simetriyle \(2^7/2=64\) de aynı sonucu verir, ikisi de kabul edilir.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">10</span><span>4 büyük harf + 3 rakamdan oluşan plaka deseni kaç farklı plaka verir? (26 harf, 10 rakam, tekrar serbest.)</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(26\cdot25\cdot24\cdot23\cdot10\cdot9\cdot8\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(26^4\cdot10\cdot9\cdot8\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">\(26^4\cdot10^3\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(C(26,4)\cdot C(10,3)\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Tekrar serbest olduğundan her konum bağımsız: harfler \(26^4\), rakamlar \(10^3\) ⇒ \(26^4\cdot10^3\). (A seçeneği tekrarsız sayar — yanlış.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">11</span><span>A,B,C,D,E,F,G harflerinin tekrarsız dizilişlerinden kaç tanesi bir sesliyle (A veya E) <b>başlar ya da biter</b>?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(7!-5!\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(6!+6!\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(6!+6!-5!\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">\(2\cdot6!+2\cdot6!-2\cdot5!\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>İçerme-dışlama: Başta sesli \(=2\cdot6!\), sonda sesli \(=2\cdot6!\), hem başta hem sonda sesli \(=2\cdot1\cdot5!=2\cdot5!\). Toplam \(=2\cdot6!+2\cdot6!-2\cdot5!=2640\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">12</span><span>6 karakterli, her karakter büyük harf/küçük harf/rakam olan ve <b>en az bir rakam</b> içeren kaç şifre vardır? (26+26+10=62 sembol.)</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(62^6-10^6\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">\(62^6-26^6\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(62^6-36^6\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">\(62^6-52^6\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div><b>Tümleyen:</b> Tüm şifreler \(62^6\), <b>hiç rakam olmayan</b> (sadece 52 harf) \(52^6\). En az bir rakam \(=62^6-52^6\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">13</span><span>\((x+y)^{10}\) açılımında kaç terim vardır?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">9</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">10</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">11</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">12</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>\((x+y)^n\) açılımında \(n+1\) terim olur (\(k=0,1,\dots,n\)). \(10+1=11\).</div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">14</span><span>Dört kasaba (F, G, H, I) arasındaki yol haritasını <b>tüm bağlantıları gösteren bir graf</b> ile eşleştir. (Şıklar a–e grafları.)</span></div>
+        <p class="tip">Bu görsel eşleştirme sorusu. Çözüm yöntemi 👇 (şıklardaki minik grafları haritadaki komşuluklarla karşılaştır)</p>
+        <button class="reveal-btn amber" onclick="reveal(this,'Yöntemi Göster')">🔽 Yöntemi Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm Yöntemi</div>
+          <div class="step"><b>Modelle:</b> Her kasaba bir <b>düğüm (vertex)</b>, her yol bir <b>kenar (edge)</b>.</div>
+          <div class="step"><b>Komşulukları çıkar:</b> Haritada hangi kasaba hangisine doğrudan yolla bağlı? Örn. F–G var mı, F–H var mı… diye tek tek işaretle.</div>
+          <div class="step"><b>Eşleştir:</b> Şıklardaki 5 graftan, <b>tam olarak aynı kenar kümesine</b> sahip olanı seç. Fazla/eksik kenarı olan şıkları ele.</div>
+          <div class="step">İpucu: Önce her düğümün <b>derecesini</b> (kaç komşusu) say; haritadaki derecelerle birebir uyan tek graf doğru cevaptır.</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">15</span><span>Verilen <b>komşuluk matrisine (adjacency matrix)</b> karşılık gelen grafı seç. Matris köşegen-dışı bir girdide <b>3</b> içeriyor (A–B arası).</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Yöntemi Göster')">🔽 Yöntemi Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm Yöntemi</div>
+          <div class="step"><b>Matris okuma:</b> \(m_{ij}\) = i ile j arasındaki <b>kenar sayısı</b>. \(m_{AB}=3\) ⇒ A ve B arasında <b>3 paralel kenar</b> (çoklu kenar / multigraph).</div>
+          <div class="step"><b>Demek ki doğru graf:</b> A–B arasında üçlü kenar, ayrıca matristeki 1'lerin gösterdiği tekli kenarlar (örn. A–D, B–C, B–D, C–D).</div>
+          <div class="step"><b>Eşleştir:</b> Şıklardan, A–B arası <b>3 katlı kenar</b> içeren tek grafı seç. Bu yapı bir <b>pseudograph/multigraph</b>tır (tekil basit graf değil).</div>
+          <div class="step">Kural: köşegende sıfır + simetrik matris = yönsüz graf; girdi >1 = çoklu kenar; köşegende sıfır olmayan = döngü (loop).</div>
+        </div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">16</span><span>Bir v düğümüne <b>değen kenar sayısına</b> ne denir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Handshaking lemma</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Degree of an edge</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Degree of a graph</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">Degree of a vertex (düğüm derecesi)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Bir düğüme değen kenar sayısı = o düğümün <b>derecesi</b> \(\deg(v)\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">17</span><span>Aşağıdakilerden hangisi bir graf <b>türü değildir</b>?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Bipartite graph</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Complete graph</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">Scalar graph</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Pseudograph</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Bipartite, complete, pseudograph gerçek graf türleridir. <b>"Scalar graph" diye bir tür yoktur</b> ⇒ uydurma terim.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">18</span><span>İki graf \(G(V,E)\) ve \(G^*(V^*,E^*)\) arasında <b>birebir karşılık (one-to-one correspondence)</b> varsa, bunlara ne denir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">Isomorphic (eş yapılı)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Complete</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Planar</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Regular</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Komşulukları koruyan birebir-örten eşleme varsa graflar <b>isomorphic</b>tır (yapısal olarak aynı).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">19</span><span>Graf teorisinde "graf" nedir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Veri gösteren çubuk grafik</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Kenarlarla bağlı düğümlerden oluşan matematiksel yapı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Veri noktaları arası ilişki diyagramı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Bir fonksiyonun grafiği</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Graf = düğümler (vertices) + onları bağlayan kenarlar (edges)'den oluşan matematiksel yapı: \(G=(V,E)\).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">20</span><span>Güçlü bağlı (strongly connected) bir yönlü grafta ne doğrudur?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Her düğümün derecesi aynıdır</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Her düğümden her düğüme bir yol vardır</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Hiç döngü yoktur</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Hiç yönlü kenar yoktur</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Strongly connected = her u,v için \(u\to v\) <b>ve</b> \(v\to u\) yönlü yol var.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">21</span><span>Yönlü grafta tüm düğümlerin <b>in-degree + out-degree</b> toplamı neye eşittir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Kenar sayısına</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Düğüm sayısına</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">Kenar sayısının 2 katına</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Düğüm sayısının 2 katına</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>\(\sum\deg^-=|E|\) ve \(\sum\deg^+=|E|\) ⇒ toplam \(=2|E|\) (her kenarın bir başı bir kuyruğu var).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">22</span><span>6 düğüm, 7 kenarlı bağlı düzlemsel (planar) bir graf kaç <b>bölge (region)</b> içerir?</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">11</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">9</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">5</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">3</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div><b>Euler formülü:</b> \(V-E+F=2 \Rightarrow F=2-V+E=2-6+7=3\) bölge (dış bölge dahil).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">23</span><span>Bir graftaki <b>Hamiltonian path</b> nedir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">Her düğümü tam bir kez ziyaret eden yol</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Aynı düğümde başlayıp biten yol</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Her kenarı tam bir kez geçen yol</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">En fazla kenar içeren yol</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div><b>Hamiltonian</b> = her <b>düğümü</b> tam bir kez ziyaret eder. (Her <b>kenarı</b> bir kez geçen ise <b>Euler</b> yoludur — karıştırma!)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">24</span><span>Bir graftaki bir <b>yolun uzunluğu (length of a path)</b> nedir?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Bölge sayısı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Düğüm sayısı</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Derecelerin toplamı</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">D</span><span class="tx">Kenar sayısı</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Çözüm</div>Yolun uzunluğu = içerdiği <b>kenar sayısı</b>. (k düğümlü bir yolun uzunluğu k−1'dir.)</div>
+      </div>
+
+      <h3 class="blk">Bölüm 2 — Açık Uçlu (Çözümlü)</h3>
+
+      <div class="oq">
+        <div class="q"><span class="n">30</span><span>Şu toplamı sigma (Σ) gösterimiyle yaz: \(1+2+4+8+\dots+2^{50}\). (2p)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Terimler 2'nin kuvvetleri: \(2^0,2^1,2^2,\dots,2^{50}\).</div>
+          <div class="step">\(\displaystyle\sum_{k=0}^{50} 2^{k}\)</div>
+          <div class="step">Bonus (kapalı değeri): geometrik toplam \(=2^{51}-1\).</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">31</span><span>Dizi \(a_n = 6.5\,n - 1\). (i) İlk 4 terimi bul. (ii) Bu dizi aritmetik mi, geometrik mi, hiçbiri mi? (5p)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">\(a_1=6.5(1)-1=5.5\), \(a_2=6.5(2)-1=12\), \(a_3=6.5(3)-1=18.5\), \(a_4=6.5(4)-1=25\).</div>
+          <div class="step">Ardışık farklar: \(12-5.5=6.5\), \(18.5-12=6.5\), \(25-18.5=6.5\) — <b>sabit</b>.</div>
+          <div class="step">Sabit fark ⇒ <b>aritmetik dizi</b> (ortak fark \(d=6.5\)). Genel terim zaten doğrusal (\(6.5n-1\)).</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">32</span><span>\(\left(x^{2}-\dfrac{1}{x}\right)^{100}\) açılımında \(x^{k}\) teriminin katsayısı için bir formül ver (k tam sayı). (3p)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Genel terim: \(\displaystyle\binom{100}{j}(x^2)^{100-j}\!\left(-\tfrac{1}{x}\right)^{j}=\binom{100}{j}(-1)^{j}x^{200-2j-j}=\binom{100}{j}(-1)^{j}x^{200-3j}\).</div>
+          <div class="step">Üssü \(k\)'ya eşitle: \(200-3j=k \Rightarrow j=\dfrac{200-k}{3}\).</div>
+          <div class="step"><b>Katsayı:</b> \(\displaystyle (-1)^{\frac{200-k}{3}}\binom{100}{\frac{200-k}{3}}\), &nbsp;ancak \((200-k)\) 3'e tam bölünüyorsa ve \(0\le \frac{200-k}{3}\le 100\) ise; aksi halde katsayı 0.</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">33</span><span>Bir grafın 24 düğümü ve 30 kenarı var. Beş düğüm derece 4, yedi düğüm sarkık (pendant, derece 1), yedi düğüm derece 2; geri kalanlar derece 3 veya 4. <b>Derece 4 olan kaç düğüm vardır?</b> (4p)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm (Handshaking)</div>
+          <div class="step">Derece toplamı \(=2|E|=2\cdot30=60\).</div>
+          <div class="step">Bilinenler: \(5\cdot4+7\cdot1+7\cdot2=20+7+14=41\). Düğüm sayısı: \(5+7+7=19\) ⇒ geri kalan \(24-19=5\) düğüm (derece 3 veya 4).</div>
+          <div class="step">Bu 5 düğümün derece toplamı \(60-41=19\). \(a\) tane derece-3, \(b\) tane derece-4 olsun: \(a+b=5,\ 3a+4b=19\).</div>
+          <div class="step">Çöz: \(a=5-b \Rightarrow 15+b=19 \Rightarrow b=4,\ a=1\).</div>
+          <div class="step"><b>Toplam derece-4 düğüm = 5 (verilen) + 4 (bulunan) = 9.</b> &nbsp;Kontrol: \(20+7+14+16+3=60\) ✓, düğüm \(5+7+7+4+1=24\) ✓.</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">34</span><span>Şu veriler için bir <b>ikili arama ağacı (binary search tree)</b> kur: 22, 8, 14, 17, 3, 9, 27, 11, 35. (4p)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Sırayla ekle; küçük → sola, büyük → sağa. (22 kök; 8&lt;22 sol; 14: sağ-of-8; 17: sağ-of-14; 3: sol-of-8; 9: sol-of-14; 27: sağ-of-22; 11: sağ-of-9; 35: sağ-of-27.)</div>
+          <div style="text-align:center;overflow-x:auto">
+          <svg viewBox="0 0 620 360" style="max-width:100%;height:auto;margin-top:6px" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+            <g stroke="var(--muted)" stroke-width="2">
+              <line x1="310" y1="40" x2="180" y2="110"/><line x1="310" y1="40" x2="470" y2="110"/>
+              <line x1="180" y1="110" x2="110" y2="180"/><line x1="180" y1="110" x2="255" y2="180"/>
+              <line x1="470" y1="110" x2="545" y2="180"/>
+              <line x1="255" y1="180" x2="205" y2="250"/><line x1="255" y1="180" x2="320" y2="250"/>
+              <line x1="205" y1="250" x2="250" y2="315"/>
+            </g>
+            <g>
+              <g><circle cx="310" cy="40" r="22" fill="var(--primary)"/><text x="310" y="46" text-anchor="middle" fill="#fff" font-weight="700">22</text></g>
+              <g><circle cx="180" cy="110" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="180" y="116" text-anchor="middle" fill="var(--ink)" font-weight="700">8</text></g>
+              <g><circle cx="470" cy="110" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="470" y="116" text-anchor="middle" fill="var(--ink)" font-weight="700">27</text></g>
+              <g><circle cx="110" cy="180" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="110" y="186" text-anchor="middle" fill="var(--ink)" font-weight="700">3</text></g>
+              <g><circle cx="255" cy="180" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="255" y="186" text-anchor="middle" fill="var(--ink)" font-weight="700">14</text></g>
+              <g><circle cx="545" cy="180" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="545" y="186" text-anchor="middle" fill="var(--ink)" font-weight="700">35</text></g>
+              <g><circle cx="205" cy="250" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="205" y="256" text-anchor="middle" fill="var(--ink)" font-weight="700">9</text></g>
+              <g><circle cx="320" cy="250" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="320" y="256" text-anchor="middle" fill="var(--ink)" font-weight="700">17</text></g>
+              <g><circle cx="250" cy="315" r="22" fill="var(--card)" stroke="var(--primary3)" stroke-width="2.5"/><text x="250" y="321" text-anchor="middle" fill="var(--ink)" font-weight="700">11</text></g>
+            </g>
+          </svg>
+          </div>
+          <div class="step">Kök 22; sol alt ağaç {8,3,14,9,11,17}, sağ alt ağaç {27,35}. (11, 9'un sağ çocuğu; çünkü 11&gt;9.)</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">35</span><span>Her düğümü <b>derece 5</b> olan, 15 düğümlü <b>basit bir graf</b> var olabilir mi? Kısaca açıkla. (3p)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Derece toplamı \(=15\times5=75\) — <b>tek sayı</b>.</div>
+          <div class="step">Ama Handshaking Lemma: \(\sum\deg(v)=2|E|\) her zaman <b>çift</b> olmalı.</div>
+          <div class="step">75 tek olduğundan çelişki ⇒ <b>Hayır, böyle bir graf var olamaz.</b> (Eşdeğer: tek dereceli düğüm sayısı çift olmalı; burada 15 tane tek-dereceli düğüm var, 15 tek.)</div>
+        </div>
+      </div>
+
+      <div class="oq">
+        <div class="q"><span class="n">36</span><span>4 çalışan (A,B,C,D), 4 alana (hardware H, software S, networking N, wireless W) birer birer atanacak. Nitelikler: A→{H,N,W}, B→{S,N}, C→{N,W}, D→{H,S}. Geçerli bir atama bul. (Bipartite eşleme)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm (Bipartite Matching)</div>
+          <div class="step"><b>En kısıtlıdan başla:</b> B yalnızca {S,N}, D yalnızca {H,S}. D→H seçersek, B→S kalır; sonra A,C için {N,W} kalır.</div>
+          <div class="step"><b>Geçerli atama:</b> A→N, B→S, C→W, D→H. (Hepsi nitelikli ve farklı alan ✓)</div>
+          <div class="step">Alternatifler de var: A→W,B→S,C→N,D→H &nbsp;ve&nbsp; A→H,B→N,C→W,D→S. Toplam <b>3 tam eşleme (perfect matching)</b> mümkündür.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="finale">
+    <h2>🎓 Tebrikler, dersi baştan sona taradın!</h2>
+    <p>Doğru cevap oranın:</p>
+    <div class="big"><span id="f-ok">0</span> / <span id="f-tot">0</span></div>
+    <p id="f-msg" style="opacity:.9">Soruları çözdükçe burası güncellenir. Hedef: hepsini ilk denemede bilmek.</p>
+  </div>
+
+  <div class="foot">
+    Bu rehber, yüklediğin <b>10 haftalık MTH2130 ders slaytlarından</b> hazırlandı (Hafta 1–6 ve 10–13).<br>
+    Tüm tanımlar, teoremler ve çözümlü örnekler slaytlarla birebir; sorular hocanın sorma tarzına göre üretildi.<br>
+    İyi çalışmalar! — <i>Discrete Math Hocan</i> 👩‍🏫
+  </div>
+</main>
+<button class="scrolltop" id="stop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ---------- Theme ---------- */
+function toggleTheme(){
+  var h=document.documentElement, d=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme', d?'light':'dark');
+  document.getElementById('themebtn').textContent = d?'🌙':'☀️';
+}
+/* ---------- Accordion ---------- */
+function toggleTopic(el){ el.classList.toggle('open'); if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]);} }
+/* ---------- Reveal ---------- */
+function reveal(btn,label){
+  var t=btn.nextElementSibling; var open=t.classList.toggle('show');
+  btn.innerHTML=(open?'🔼 Gizle':'🔽 '+(label||'Çözümü Göster'));
+}
+/* ---------- Quiz engine ---------- */
+var SC={ok:0,tot:0};
+function pick(el){
+  var q=el.closest('.mcq'); if(q.classList.contains('answered'))return;
+  q.classList.add('answered');
+  var correct=el.getAttribute('data-c')==='1';
+  q.querySelectorAll('.opt').forEach(function(o){
+    if(o.getAttribute('data-c')==='1'){o.classList.add('correct');o.querySelector('.mk').textContent='✓';}
+  });
+  if(!correct){el.classList.add('wrong');el.querySelector('.mk').textContent='✗';}
+  SC.tot++; if(correct)SC.ok++; updateScore();
+}
+function updateScore(){
+  document.getElementById('sc-ok').textContent=SC.ok;
+  document.getElementById('sc-tot').textContent=SC.tot;
+  document.getElementById('f-ok').textContent=SC.ok;
+  document.getElementById('f-tot').textContent=SC.tot;
+  var m=document.getElementById('f-msg'); var r=SC.tot?SC.ok/SC.tot:0;
+  if(SC.tot>=5){
+    if(r>=.85)m.textContent='🔥 Müthiş! Bu seviyeyle sınava rahat girersin.';
+    else if(r>=.6)m.textContent='💪 İyi gidiyor — yanlışları bir daha gözden geçir.';
+    else m.textContent='📖 Temelleri tekrar et, sonra soruları yeniden çöz. Olur bu iş!';
+  }
+}
+/* ---------- Nav chips ---------- */
+window.addEventListener('DOMContentLoaded',function(){
+  var chips=document.getElementById('navchips');
+  document.querySelectorAll('section.topic').forEach(function(s){
+    var a=document.createElement('a'); a.className='chip'; a.href='#'+s.id;
+    a.textContent=s.getAttribute('data-nav');
+    a.onclick=function(e){ if(!s.classList.contains('open'))toggleTopic(s); };
+    chips.appendChild(a);
+  });
+});
+/* ---------- Scroll progress + back-to-top ---------- */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement, sc=h.scrollTop,mx=h.scrollHeight-h.clientHeight;
+  document.getElementById('ptop').style.width=(mx>0?(sc/mx*100):0)+'%';
+  document.getElementById('stop').classList.toggle('show',sc>500);
+});
+</script>
+</body>
+</html>
