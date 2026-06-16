@@ -1365,6 +1365,205 @@ code.k{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:.9em;c
     </div>
   </section>
 
+  <!-- ============ HAFTA 9 — FUNCTIONS ============ -->
+  <section class="topic" id="t7b" data-nav="9 · Fonksiyonlar">
+    <div class="thead" onclick="toggleTopic(this.parentElement)">
+      <span class="wk">HAFTA 9</span>
+      <h2>Fonksiyonların Özellikleri <span class="en">(Properties of Functions)</span></h2>
+      <span class="ch">Bölüm 7</span>
+      <span class="chev">▶</span>
+    </div>
+    <div class="tbody">
+      <div class="eli5-intro">
+        <p>🍔 <b>En basit haliyle:</b> Fonksiyon bir <b>otomat makinesi</b> gibidir. Para atar, tuşa basarsın (girdi), <b>tek bir</b> ürün düşer (çıktı). Aynı tuş hep aynı şeyi vermeli. Aynı tuşa basınca bazen kola bazen su düşerse → o makine bozuk, yani <b>fonksiyon değil</b>. Bütün bu konu, bu makinenin huylarını incelemekten ibaret. Korkulacak bir şey yok.</p>
+      </div>
+
+      <h3 class="blk">📖 Geniş Özet <span class="en">(sade dille)</span></h3>
+
+      <h4 class="sub">1. Fonksiyon nedir? — 2 altın kural</h4>
+      <div class="defbox"><span class="lbl">Tanım</span>
+        <p style="margin:4px 0">\(f:A\to B\) bir <span class="term">function</span>dır ⟺ A'daki <b>her</b> elemana, B'den <b>tam olarak bir</b> eleman atanır.</p>
+        <p style="margin:4px 0">① <b>Varlık (existence):</b> her girdinin bir çıktısı var (boşta girdi kalmaz).</p>
+        <p style="margin:4px 0">② <b>Teklik (uniqueness):</b> bir girdinin iki farklı çıktısı olamaz.</p>
+      </div>
+      <p class="lead">Yani kural çok basit: <b>“bir girdi → bir çıktı.”</b> Birden fazla girdi <u>aynı</u> çıktıyı verebilir (sorun yok), ama bir girdi <u>iki</u> çıktı veremez (bu yasak).</p>
+
+      <h4 class="sub">2. Domain, Codomain, Image (Görüntü) — karıştırılan üçlü</h4>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Domain (Tanım kümesi)</span><p style="margin:4px 0">Girebilecek tüm girdiler. (Makinedeki tüm tuşlar.)</p></div>
+        <div class="defbox"><span class="lbl">Codomain (Değer kümesi)</span><p style="margin:4px 0">Çıkabilecek <b>olası</b> tüm yerler — “ilan edilen hedef”. (Makinenin raflarındaki tüm ürün çeşitleri.)</p></div>
+      </div>
+      <div class="defbox"><span class="lbl">Image / Range (Görüntü)</span><p style="margin:4px 0">\(\text{Im}(f)=\{f(a)\mid a\in A\}\) — <b>gerçekten çıkan</b> değerler. Daima \(\text{Im}(f)\subseteq B\), ama eşit olmak zorunda değil.</p></div>
+      <div class="hoca"><div class="lbl">👩‍🏫 Hoca'nın Notu — bunu sınavda sorar</div>
+        <p>Otobüs örneği: <b>Codomain</b> = hattaki tüm duraklar (tabelada yazan). <b>Image</b> = otobüsün <b>gerçekten durduğu</b> duraklar. Tasarım büyük tutulur (codomain), gerçek kullanım küçük olabilir (image). Örn. sınıflandırıcı “Failure” etiketini hiç üretmiyorsa, o etiket codomain'de var ama image'de yok.</p>
+      </div>
+
+      <h4 class="sub">3. Total (Tam) vs Partial (Kısmi) Fonksiyon</h4>
+      <ul class="clean">
+        <li><b>Total:</b> domain'deki <b>her</b> girdiye cevap var. (Hiçbir tuş boşta değil.)</li>
+        <li><b>Partial:</b> bazı girdiler <b>cevapsız</b> kalıyor (tanımsız).</li>
+        <li>Örn: \(f(x)=\tfrac1x\). \(x=0\)'da tanımsız ⇒ \(f:\mathbb{R}\to\mathbb{R}\) <b>partial</b>; ama \(f:\mathbb{R}\setminus\{0\}\to\mathbb{R}\) <b>total</b>.</li>
+        <li><b>Partial'ı total yapmak:</b> hata/yedek çıktı ekle (örn. yanlış şifre → “AccessDenied”).</li>
+      </ul>
+
+      <h4 class="sub">4. İki fonksiyon ne zaman EŞİT?</h4>
+      <div class="defbox"><p style="margin:4px 0">\(f=g\) ⟺ ① aynı <b>domain</b>, ② aynı <b>codomain</b>, ③ her girdide <b>aynı çıktı</b>. Üçü de tutmalı; biri bile farklıysa eşit değiller (formül aynı görünse bile!).</p></div>
+
+      <h4 class="sub">5. Bire bir, Örten, Örten-bire bir</h4>
+      <div class="grid2">
+        <div class="defbox"><span class="lbl">Injective (Bire bir / one-to-one)</span><p style="margin:4px 0">Farklı girdiler → farklı çıktılar. \(f(x_1)=f(x_2)\Rightarrow x_1=x_2\). <b>Çakışma yok, bilgi kaybı yok.</b> (Herkese farklı TC no.)</p></div>
+        <div class="defbox"><span class="lbl">Surjective (Örten / onto)</span><p style="margin:4px 0">Codomain'deki <b>her</b> eleman en az bir girdiden geliyor: \(\forall y\in B,\ \exists x:\ f(x)=y\). <b>Boşta çıktı kalmaz</b> (tam kapsama). Yani Image = Codomain.</p></div>
+      </div>
+      <div class="defbox"><span class="lbl">Bijective (Örten-bire bir) & Inverse</span>
+        <p style="margin:4px 0">Hem injective <b>hem</b> surjective ⇒ <b>bijective</b> = mükemmel birebir eşleşme. <b>Anahtar sonuç:</b> bijective ⟺ <b>tersi alınabilir (invertible)</b>. Ters fonksiyon \(f^{-1}:B\to A\) çıktıdan girdiye geri döner: \(f^{-1}(f(x))=x\).</p>
+      </div>
+
+      <h4 class="sub">6. Bileşke (Composition) — fonksiyonları zincirleme</h4>
+      <div class="defbox"><p style="margin:4px 0">\(f:A\to B,\ g:B\to C\) ise \((g\circ f)(x)=g(f(x))\): <b>önce f, sonra g</b>. Yalnızca f'in codomain'i g'nin domain'ine uyarsa tanımlı.</p></div>
+      <ul class="clean">
+        <li><b>Sıra önemli:</b> \(g\circ f \ne f\circ g\) (genelde). “Önce çorap sonra ayakkabı” ≠ tersi.</li>
+        <li><b>Birleşmeli (associative):</b> \(h\circ(g\circ f)=(h\circ g)\circ f\).</li>
+        <li><b>Ters çevirince sıra ters döner:</b> \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\). (Ayakkabıyı giyerken çorap önce; çıkarırken ayakkabı önce.)</li>
+        <li>f, g injective ise \(g\circ f\) injective; ikisi surjective ise \(g\circ f\) surjective.</li>
+      </ul>
+
+      <h3 class="blk">✍️ Çözümlü Örnekler <span class="en">(slaytlardan)</span></h3>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 1</span> \(f(x)=2x+3\) bijective mi? Tersi?</div>
+        <div class="ob">
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>Injective?</b> \(2x_1+3=2x_2+3 \Rightarrow 2x_1=2x_2 \Rightarrow x_1=x_2\) ✓ bire bir.</div>
+            <div class="step"><b>Surjective?</b> \(y=2x+3 \Rightarrow x=\frac{y-3}{2}\). Her tam sayı y için x tam sayı olması gerekir; tüm \(\mathbb{Z}\)'ye değil ama codomain'i uygun seçince (örn. tek tam sayılar / \(\mathbb{R}\)) örtendir.</div>
+            <div class="step"><b>Ters:</b> \(f^{-1}(y)=\dfrac{y-3}{2}\). (Çıktıyı al, 3 çıkar, 2'ye böl — adımları geri sar.)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 2</span> Bileşke — \(f(x)=3x+2,\ g(x)=x^2\)</div>
+        <div class="ob">
+          <p>\(g\circ f\) ve \(f\circ g\)'yi hesapla; değişmeli mi?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step">\((g\circ f)(x)=g(f(x))=g(3x+2)=(3x+2)^2=9x^2+12x+4\).</div>
+            <div class="step">\((f\circ g)(x)=f(g(x))=f(x^2)=3x^2+2\).</div>
+            <div class="step">\(9x^2+12x+4 \ne 3x^2+2\) ⇒ <b>değişmeli değil</b> \((g\circ f\ne f\circ g)\). “Önce yükselt sonra karesini al” ile tersi farklı sistemdir.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornek">
+        <div class="oh"><span class="pin">ÖRNEK 3</span> Hepsi bir arada — sensör kayıt fonksiyonu</div>
+        <div class="ob">
+          <p>\(S=\{s_1,..,s_5\}\), \(I=\{101,..,106\}\). \(f(s_1)=101,\ f(s_2)=103,\ f(s_3)=103,\ f(s_4)=105\); \(s_5\) henüz atanmadı. Total mı? Injective? Surjective? Tersi var mı?</p>
+          <button class="reveal-btn" onclick="reveal(this)">🔽 Çözümü Göster</button>
+          <div class="hidden-sol"><div class="sl">Çözüm</div>
+            <div class="step"><b>Total/partial:</b> \(s_5\)'in çıktısı yok ⇒ <b>partial</b> (total değil).</div>
+            <div class="step"><b>Image:</b> \(\text{Im}(f)=\{101,103,105\}\) (codomain \(I\)'nin tamamı değil).</div>
+            <div class="step"><b>Injective?</b> \(f(s_2)=f(s_3)=103\) ama \(s_2\ne s_3\) ⇒ <b>bire bir değil</b> (çakışma var).</div>
+            <div class="step"><b>Surjective?</b> 102, 104, 106 hiç üretilmiyor ⇒ <b>örten değil</b>.</div>
+            <div class="step"><b>Ters?</b> Bijective olmadığından (ne total, ne injective, ne surjective) ⇒ <b>tersi yok</b>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quizhead"><div class="ic">?</div><h3>Çoktan Seçmeli</h3></div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">1</span><span>Bir kural ne zaman <b>fonksiyon değildir</b>?</span><span class="dif k">kolay</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">İki farklı girdi aynı çıktıyı verince</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Bir girdi iki farklı çıktı verince</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Codomain image'den büyük olunca</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Tüm girdiler çıktı alınca</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Teklik kuralı: bir girdi → tek çıktı. Bir girdinin iki çıktısı olursa fonksiyon bozulur. (A serbesttir: farklı girdiler aynı çıktıyı verebilir.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">2</span><span>Codomain ile Image (görüntü) arasındaki ilişki nedir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Image ⊇ Codomain</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">Image ⊆ Codomain (her zaman)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Her zaman eşittirler</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Aralarında ilişki yoktur</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Gerçekten çıkan değerler (image), ilan edilen hedefin (codomain) <b>alt kümesidir</b>: \(\text{Im}(f)\subseteq B\). Eşit olursa fonksiyon <b>örten (surjective)</b>'dir.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">3</span><span>\(f(x)=\dfrac1x\) kuralı \(f:\mathbb{R}\to\mathbb{R}\) olarak neden <b>total değildir</b>?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Bire bir olmadığı için</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(x=0\) için tanımsız (çıktısı yok)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Örten olmadığı için</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Negatif değer aldığı için</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Domain \(\mathbb{R}\) ama \(x=0\) cevapsız ⇒ partial. \(\mathbb{R}\setminus\{0\}\)'a daraltınca total olur.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">4</span><span>Bir fonksiyon <b>injective (bire bir)</b> ise hangisi doğrudur?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">A</span><span class="tx">\(f(x_1)=f(x_2)\Rightarrow x_1=x_2\) (çakışma yok)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Her çıktı en az bir girdiden gelir</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">Image = Codomain</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Her girdinin iki çıktısı vardır</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Injective = farklı girdiler farklı çıktılar (bilgi kaybı yok). B ve C ise <b>surjective</b>'in tanımıdır.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">5</span><span>Bir fonksiyonun <b>tersi (inverse)</b> ne zaman vardır?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Sadece injective ise</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Sadece surjective ise</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">Bijective ise (hem injective hem surjective)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Her fonksiyonun tersi vardır</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Tersinin de fonksiyon olması için her çıktının <b>tek</b> bir girdiye dönmesi gerekir ⇒ <b>bijective</b> şart. (bijective ⟺ invertible.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">6</span><span>\(f,g\) bijective. \((g\circ f)^{-1}=?\)</span><span class="dif z">zor</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">\(g^{-1}\circ f^{-1}\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">B</span><span class="tx">\(f^{-1}\circ g^{-1}\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">C</span><span class="tx">\(g\circ f\)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">\(f\circ g\)</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>Ters çevirince <b>sıra ters döner</b>: \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\). \(g\circ f\)'te önce f sonra g uygulanır; geri alırken önce \(g^{-1}\), sonra \(f^{-1}\) gelir — yani \(f^{-1}\circ g^{-1}\). (Çorap→ayakkabı giyersin; çıkarırken ayakkabı→çorap.)</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="n">7</span><span>\(f(1)=\)Low, \(f(2)=\)Medium, \(f(3)=\)High, codomain \(=\{\)Low, Medium, High\(\}\). Bu fonksiyon nedir?</span><span class="dif o">orta</span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">A</span><span class="tx">Sadece injective</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">B</span><span class="tx">Sadece surjective</span><span class="mk"></span></div>
+        <div class="opt" data-c="1" onclick="pick(this)"><span class="k">C</span><span class="tx">Bijective (hem bire bir hem örten)</span><span class="mk"></span></div>
+        <div class="opt" data-c="0" onclick="pick(this)"><span class="k">D</span><span class="tx">Hiçbiri</span><span class="mk"></span></div>
+        <div class="expl"><div class="el">Açıklama</div>3 farklı girdi → 3 farklı çıktı (injective) ve codomain'in 3 elemanı da kaplanıyor (surjective) ⇒ <b>bijective</b>.</div>
+      </div>
+
+      <div class="quizhead"><div class="ic">✎</div><h3>Açık Uçlu Sorular</h3></div>
+      <div class="oq">
+        <div class="q"><span class="n">1</span><span>\(f(x)=2x+3\)'ün bijective olduğunu göster ve \(f^{-1}\)'i bul. (uygun codomain'le)</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step"><b>Bire bir:</b> \(2x_1+3=2x_2+3\Rightarrow x_1=x_2\) ✓</div>
+          <div class="step"><b>Örten:</b> her hedef \(y\) için \(x=\frac{y-3}{2}\) bir girdi verir (codomain uygun seçilirse) ✓ ⇒ bijective.</div>
+          <div class="step"><b>Ters:</b> \(f^{-1}(y)=\dfrac{y-3}{2}\).</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">2</span><span>\(D=\{0,1,2,3,4\}\) üzerinde \(f(x)=3x+2\) ve \(g(x)=x+2x+2\). Eşit mi? Gerekçelendir.</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Domain aynı (\(D\)), codomain aynı (\(\mathbb{Z}\)).</div>
+          <div class="step">\(g(x)=x+2x+2=3x+2=f(x)\) — her girdide aynı çıktı.</div>
+          <div class="step">Üç koşul da sağlanır ⇒ <b>\(f=g\)</b> (eşit fonksiyonlar). &nbsp;Not: domainler farklı olsaydı (örn. biri 0'ı içerip diğeri içermese) formül aynı olsa bile <b>eşit olmazlardı</b>.</div>
+        </div>
+      </div>
+      <div class="oq">
+        <div class="q"><span class="n">3</span><span>Bir login fonksiyonu doğru şifrede “AccessGranted” veriyor, yanlışta hiçbir şey döndürmüyor. Bu total mı partial mı? Total'a nasıl çevirirsin?</span></div>
+        <button class="reveal-btn amber" onclick="reveal(this,'Cevabı Göster')">🔽 Cevabı Göster</button>
+        <div class="hidden-sol"><div class="sl">Çözüm</div>
+          <div class="step">Yanlış şifre → çıktı yok ⇒ bazı girdiler cevapsız ⇒ <b>partial</b>.</div>
+          <div class="step"><b>Total yap:</b> bir yedek/hata çıktısı ekle. \(f:\text{Inputs}\to\{\text{AccessGranted, AccessDenied}\}\); yanlış → AccessDenied. Artık her girdinin çıktısı var ⇒ <b>total</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ HAFTA 10 — RELATIONS ============ -->
   <section class="topic" id="t8" data-nav="10 · Bağıntılar">
     <div class="thead" onclick="toggleTopic(this.parentElement)">
